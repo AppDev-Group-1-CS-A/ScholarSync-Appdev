@@ -125,7 +125,7 @@ export default function ReaderAppearanceControls({
         onClick={() => setIsOpen((prev) => !prev)}
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
           isOpen
-            ? "bg-[#663820] text-white shadow-sm"
+            ? "bg-[var(--color-brand)] text-white shadow-sm"
             : theme === "dark"
               ? "bg-[#24273a] text-[#cad3f5] hover:bg-[#363a4f] border border-[#363a4f]"
               : theme === "sepia"
@@ -195,14 +195,14 @@ export default function ReaderAppearanceControls({
                     onClick={() => onThemeChange(opt.id)}
                     className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-semibold transition-all relative ${opt.bgClass} ${opt.textClass} ${opt.borderClass} ${
                       isSelected
-                        ? "ring-2 ring-[#663820] shadow-md scale-[1.03]"
+                        ? "ring-2 ring-[var(--color-brand)] shadow-md scale-[1.03]"
                         : "hover:scale-[1.01] opacity-80 hover:opacity-100"
                     }`}
                   >
                     <Icon size={16} className="mb-1" />
                     <span>{opt.label}</span>
                     {isSelected && (
-                      <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#663820]" />
+                      <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[var(--color-brand)]" />
                     )}
                   </button>
                 );
@@ -245,7 +245,7 @@ export default function ReaderAppearanceControls({
                       onClick={() => onFontSizeChange(step)}
                       className={`h-2 rounded-full transition-all ${
                         isActive
-                          ? "w-6 bg-[#663820]"
+                          ? "w-6 bg-[var(--color-brand)]"
                           : "w-2 bg-black/20 dark:bg-white/20 hover:bg-black/40"
                       }`}
                       title={`${step}px (${Math.round((step / DEFAULT_FONT_SIZE) * 100)}%)`}
