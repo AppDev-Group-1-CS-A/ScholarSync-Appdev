@@ -74,20 +74,7 @@ const Navbar = () => {
             </Link>
           )}
 
-          {/* Settings Link */}
-          {status === "authenticated" && (
-            <Link
-              href="/settings"
-              className={cn(
-                "nav-link-base",
-                pathName.startsWith("/settings")
-                  ? "nav-link-active"
-                  : "text-black hover:opacity-70",
-              )}
-            >
-              Settings
-            </Link>
-          )}
+
 
           <div className="flex gap-7.5 items-center ml-4">
             {status === "unauthenticated" && (
@@ -127,14 +114,15 @@ const Navbar = () => {
                 <Link
                   href="/settings"
                   className={cn(
-                    "p-2 rounded-full transition-colors",
+                    "p-2 rounded-full transition-all duration-200 flex items-center justify-center",
                     pathName.startsWith("/settings")
-                      ? "text-[#663820] bg-black/5"
+                      ? "text-[#663820] bg-[#f3e4c7] shadow-xs"
                       : "text-gray-500 hover:text-[#663820] hover:bg-black/5",
                   )}
                   title="Preferences & Settings"
+                  aria-label="Preferences & Settings"
                 >
-                  <Settings size={20} />
+                  <Settings size={20} className="transition-transform duration-300 hover:rotate-45" />
                 </Link>
                 {session?.userId === "admin_standalone" ? (
                   <button
