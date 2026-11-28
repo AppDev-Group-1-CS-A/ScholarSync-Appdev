@@ -38,6 +38,10 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-blue: var(--blue);
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-brand-soft: var(--color-brand-soft);
+  --color-brand-light: var(--color-brand-light);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -125,12 +129,55 @@
   /* Brand color */
   --blue: #212a3b;
 
-  /* Brand accent (warm brown) - for active states and CTAs */
+  /* Brand accent (default: warm brown) - for active states and CTAs */
   --color-brand: #663820;
   --color-brand-hover: #7a4528;
+  --color-brand-soft: #f3e4c7;
+  --color-brand-light: #faf7f2;
 
   /* Layout dimensions */
   --navbar-height: 74px;
+}
+
+/* Dynamic Accent Theme Palettes */
+html[data-accent-theme="navy"] {
+  --color-brand: #1e3a8a;
+  --color-brand-hover: #1d4ed8;
+  --color-brand-soft: #dbeafe;
+  --color-brand-light: #eff6ff;
+  --bg-secondary: #e0e7ff;
+}
+
+html[data-accent-theme="emerald"] {
+  --color-brand: #14532d;
+  --color-brand-hover: #166534;
+  --color-brand-soft: #dcfce7;
+  --color-brand-light: #f0fdf4;
+  --bg-secondary: #dcfce7;
+}
+
+html[data-accent-theme="purple"] {
+  --color-brand: #581c87;
+  --color-brand-hover: #6b21a8;
+  --color-brand-soft: #f3e8ff;
+  --color-brand-light: #faf5ff;
+  --bg-secondary: #f3e8ff;
+}
+
+html[data-accent-theme="slate"] {
+  --color-brand: #0f172a;
+  --color-brand-hover: #334155;
+  --color-brand-soft: #e2e8f0;
+  --color-brand-light: #f8fafc;
+  --bg-secondary: #e2e8f0;
+}
+
+html[data-accent-theme="amber"] {
+  --color-brand: #c2410c;
+  --color-brand-hover: #ea580c;
+  --color-brand-soft: #ffedd5;
+  --color-brand-light: #fff7ed;
+  --bg-secondary: #ffedd5;
 }
 
 .dark {

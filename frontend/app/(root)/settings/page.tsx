@@ -21,9 +21,74 @@ import {
   VolumeX,
   Shield,
   Smartphone,
+  Palette,
+  Check,
 } from "lucide-react";
 
-type SettingsTab = "profile" | "reading" | "ai" | "voice" | "storage";
+type SettingsTab = "theme" | "profile" | "reading" | "ai" | "voice" | "storage";
+
+export const THEME_PALETTES = [
+  {
+    id: "brown",
+    name: "Classic Scholar",
+    subtitle: "Warm walnut leather & antique parchment",
+    accentHex: "#663820",
+    softHex: "#f3e4c7",
+    bgHex: "#f8f4e9",
+    borderHex: "#a66a4b",
+    tag: "Original Classic",
+  },
+  {
+    id: "navy",
+    name: "Oxford Navy",
+    subtitle: "Deep royal sapphire for STEM & analytical focus",
+    accentHex: "#1e3a8a",
+    softHex: "#dbeafe",
+    bgHex: "#f0f4f8",
+    borderHex: "#3b82f6",
+    tag: "Deep Focus",
+  },
+  {
+    id: "emerald",
+    name: "Forest Emerald",
+    subtitle: "Botanical pine green that soothes the eyes",
+    accentHex: "#14532d",
+    softHex: "#dcfce7",
+    bgHex: "#f2f7f4",
+    borderHex: "#22c55e",
+    tag: "Zero Eye Strain",
+  },
+  {
+    id: "purple",
+    name: "Imperial Plum",
+    subtitle: "Royal amethyst for creative study & humanities",
+    accentHex: "#581c87",
+    softHex: "#f3e8ff",
+    bgHex: "#f6f3f9",
+    borderHex: "#a855f7",
+    tag: "Creative Arts",
+  },
+  {
+    id: "slate",
+    name: "Minimal Slate",
+    subtitle: "Obsidian charcoal & crisp distraction-free contrast",
+    accentHex: "#0f172a",
+    softHex: "#e2e8f0",
+    bgHex: "#f8fafc",
+    borderHex: "#64748b",
+    tag: "Minimalist",
+  },
+  {
+    id: "amber",
+    name: "Sunset Terracotta",
+    subtitle: "Warm burnt sienna & motivating peach glow",
+    accentHex: "#c2410c",
+    softHex: "#ffedd5",
+    bgHex: "#fff7ed",
+    borderHex: "#f97316",
+    tag: "Warm Energy",
+  },
+];
 
 interface ReadingSettings {
   defaultTheme: "light" | "sepia" | "dark";
@@ -67,7 +132,10 @@ const DEFAULT_VOICE: VoiceSettings = {
 
 export default function SettingsPage() {
   const { session, status } = useSession();
-  const [activeTab, setActiveTab] = useState<SettingsTab>("profile");
+  const [activeTab, setActiveTab] = useState<SettingsTab>("theme");
+
+  // Accent Theme State
+  const [accentTheme, setAccentTheme] = useState("brown");
 
   // Profile Form State
   const [academicRole, setAcademicRole] = useState("Undergraduate Student");
@@ -83,6 +151,14 @@ export default function SettingsPage() {
   // Load persisted settings on mount
   useEffect(() => {
     try {
+      const savedAccent = localStorage.getItem("scholarsync_accent_theme");
+      if (savedAccent) {
+        setAccentTheme(savedAccent);
+        if (savedAccent !== "brown") {
+          document.documentElement.setAttribute("data-accent-theme", savedAccent);
+        }
+      }
+
       const savedReading = localStorage.getItem("scholarsync_settings_reading");
       if (savedReading) setReading(JSON.parse(savedReading));
 
@@ -103,6 +179,18 @@ export default function SettingsPage() {
       // LocalStorage access fallback
     }
   }, []);
+
+  const handleApplyTheme = (id: string) => {
+    setAccentTheme(id);
+    if (id === "brown") {
+      document.documentElement.removeAttribute("data-accent-theme");
+    } else {
+      document.documentElement.setAttribute("data-accent-theme", id);
+    }
+    localStorage.setItem("scholarsync_accent_theme", id);
+    const found = THEME_PALETTES.find((t) => t.id === id);
+    toast.success(`Theme switched to ${found?.name || id}!`);
+  };
 
   const handleSaveAll = () => {
     try {
@@ -127,6 +215,7 @@ export default function SettingsPage() {
   };
 
   const handleResetDefaults = () => {
+    handleApplyTheme("brown");
     setReading(DEFAULT_READING);
     setAi(DEFAULT_AI);
     setVoice(DEFAULT_VOICE);
@@ -149,14 +238,14 @@ export default function SettingsPage() {
         {/* Header Banner */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-6 mb-8 border-b border-black/10 gap-4">
           <div>
-            <div className="flex items-center gap-2 text-sm text-[#663820] font-semibold uppercase tracking-wider mb-1">
+            <div className="flex items-center gap-2 text-sm text-[var(--color-brand)] font-semibold uppercase tracking-wider mb-1">
               <Sliders size={16} /> Workspace Configuration
             </div>
             <h1 className="text-3xl font-serif font-bold text-[#212a3b]">
               User Preferences & Settings
             </h1>
             <p className="text-sm text-gray-600 mt-1">
-              Personalize your reading display, AI tutor behavior, voice synthesis, and academic focus.
+              Personalize your theme colors, reading appearance, AI tutor behavior, and voice synthesis.
             </p>
           </div>
 
@@ -182,10 +271,22 @@ export default function SettingsPage() {
           {/* Sidebar Tabs */}
           <aside className="md:col-span-1 flex md:flex-col gap-2 overflow-x-auto pb-2 md:pb-0">
             <button
+              onClick={() => setActiveTab("theme")}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
+                activeTab === "theme"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
+                  : "text-[#212a3b] hover:bg-black/5"
+              }`}
+            >
+              <Palette size={18} />
+              <span>Theme Palettes</span>
+            </button>
+
+            <button
               onClick={() => setActiveTab("profile")}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
                 activeTab === "profile"
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
@@ -197,7 +298,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab("reading")}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
                 activeTab === "reading"
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
@@ -209,7 +310,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab("ai")}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
                 activeTab === "ai"
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
@@ -221,7 +322,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab("voice")}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
                 activeTab === "voice"
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
@@ -233,7 +334,7 @@ export default function SettingsPage() {
               onClick={() => setActiveTab("storage")}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all text-left whitespace-nowrap ${
                 activeTab === "storage"
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
@@ -244,6 +345,103 @@ export default function SettingsPage() {
 
           {/* Tab Content Panel */}
           <main className="md:col-span-3 bg-white rounded-2xl border border-black/10 p-6 sm:p-8 shadow-xs">
+            {/* TAB 0: Theme Color Palettes */}
+            {activeTab === "theme" && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-serif font-bold text-[#212a3b] flex items-center gap-2">
+                    <Palette className="text-[var(--color-brand)]" size={22} />
+                    App Color Theme Palettes
+                  </h2>
+                  <p className="text-sm text-gray-500 mt-1">
+                    Select a theme to customize the primary accent color across buttons, navigation tabs, and study highlights in real-time.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  {THEME_PALETTES.map((palette) => {
+                    const isSelected = accentTheme === palette.id;
+                    return (
+                      <button
+                        key={palette.id}
+                        type="button"
+                        onClick={() => handleApplyTheme(palette.id)}
+                        className={`p-5 rounded-2xl border-2 text-left transition-all relative overflow-hidden group flex flex-col justify-between ${
+                          isSelected
+                            ? "border-[var(--color-brand)] bg-[#faf8f5] shadow-md scale-[1.01]"
+                            : "border-gray-200 hover:border-gray-300 hover:shadow-sm"
+                        }`}
+                      >
+                        {/* Selected Checkmark Badge */}
+                        {isSelected && (
+                          <div
+                            className="absolute top-3 right-3 w-6 h-6 rounded-full flex items-center justify-center text-white shadow-sm"
+                            style={{ backgroundColor: palette.accentHex }}
+                          >
+                            <Check size={14} />
+                          </div>
+                        )}
+
+                        <div>
+                          {/* Color Swatch Dots */}
+                          <div className="flex items-center gap-2 mb-3">
+                            <span
+                              className="w-7 h-7 rounded-full shadow-inner border border-white"
+                              style={{ backgroundColor: palette.accentHex }}
+                              title="Primary Accent"
+                            />
+                            <span
+                              className="w-5 h-5 rounded-full shadow-inner border border-black/10"
+                              style={{ backgroundColor: palette.softHex }}
+                              title="Soft Accent"
+                            />
+                            <span
+                              className="w-5 h-5 rounded-full shadow-inner border border-black/10"
+                              style={{ backgroundColor: palette.bgHex }}
+                              title="Background Tone"
+                            />
+                            <span className="text-[11px] font-semibold text-gray-500 ml-auto uppercase tracking-wider">
+                              {palette.tag}
+                            </span>
+                          </div>
+
+                          <h3 className="font-serif font-bold text-base text-[#212a3b]">
+                            {palette.name}
+                          </h3>
+                          <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                            {palette.subtitle}
+                          </p>
+                        </div>
+
+                        {/* Interactive Preview Bar */}
+                        <div className="mt-4 pt-3 border-t border-black/5 flex items-center justify-between">
+                          <span className="text-xs font-mono font-medium text-gray-500">
+                            {palette.accentHex}
+                          </span>
+                          <span
+                            className="text-xs font-bold px-2.5 py-1 rounded-lg"
+                            style={{
+                              backgroundColor: palette.softHex,
+                              color: palette.accentHex,
+                            }}
+                          >
+                            {isSelected ? "Active Theme" : "Apply Theme"}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="p-4 bg-[var(--color-brand-soft)]/40 rounded-xl border border-[var(--color-brand)]/20 text-xs text-gray-700 flex items-center gap-2.5">
+                  <Sparkles size={16} className="text-[var(--color-brand)] shrink-0" />
+                  <span>
+                    Your theme choice applies instantly to the Navbar, mobile drawer, study sidebar, and book reader controls.
+                  </span>
+                </div>
+              </div>
+            )}
+
             {/* TAB 1: Profile & Academic Role */}
             {activeTab === "profile" && (
               <div className="space-y-6">
@@ -257,7 +455,7 @@ export default function SettingsPage() {
                 </div>
 
                 <div className="p-4 bg-[#fbf9f4] rounded-xl border border-black/5 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-[#f3e4c7] text-[#663820] flex items-center justify-center font-bold text-lg">
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-brand-soft)] text-[var(--color-brand)] flex items-center justify-center font-bold text-lg">
                     {session?.firstName?.[0] || "S"}
                   </div>
                   <div>
@@ -276,7 +474,7 @@ export default function SettingsPage() {
                     <select
                       value={academicRole}
                       onChange={(e) => setAcademicRole(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#663820]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
                     >
                       <option value="Senior High Student">Senior High School</option>
                       <option value="Undergraduate Student">College / Undergraduate</option>
@@ -294,7 +492,7 @@ export default function SettingsPage() {
                       value={fieldOfStudy}
                       onChange={(e) => setFieldOfStudy(e.target.value)}
                       placeholder="e.g. Computer Science, Nursing, Law"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#663820]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
                     />
                   </div>
                 </div>
@@ -306,7 +504,7 @@ export default function SettingsPage() {
                   <select
                     value={primaryStudyGoal}
                     onChange={(e) => setPrimaryStudyGoal(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#663820]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
                   >
                     <option value="Exam Preparation & Active Recall">
                       Exam Preparation & Active Recall (Frequent Quizzes)
@@ -348,7 +546,7 @@ export default function SettingsPage() {
                       onClick={() => setReading({ ...reading, defaultTheme: "light" })}
                       className={`p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all ${
                         reading.defaultTheme === "light"
-                          ? "border-[#663820] bg-[#faf8f5] shadow-sm"
+                          ? "border-[var(--color-brand)] bg-[#faf8f5] shadow-sm"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -362,7 +560,7 @@ export default function SettingsPage() {
                       onClick={() => setReading({ ...reading, defaultTheme: "sepia" })}
                       className={`p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all ${
                         reading.defaultTheme === "sepia"
-                          ? "border-[#663820] bg-[#fbf0d9] shadow-sm"
+                          ? "border-[var(--color-brand)] bg-[#fbf0d9] shadow-sm"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -376,7 +574,7 @@ export default function SettingsPage() {
                       onClick={() => setReading({ ...reading, defaultTheme: "dark" })}
                       className={`p-4 rounded-xl border-2 flex flex-col items-center gap-2 transition-all ${
                         reading.defaultTheme === "dark"
-                          ? "border-[#663820] bg-[#1e2029] text-white shadow-sm"
+                          ? "border-[var(--color-brand)] bg-[#1e2029] text-white shadow-sm"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -404,7 +602,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setReading({ ...reading, defaultFontSize: parseInt(e.target.value, 10) })
                     }
-                    className="w-full accent-[#663820] cursor-pointer"
+                    className="w-full accent-[var(--color-brand)] cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-gray-400 mt-1">
                     <span>14px (Compact)</span>
@@ -424,7 +622,7 @@ export default function SettingsPage() {
                       type="checkbox"
                       checked={reading.continuousScroll}
                       onChange={(e) => setReading({ ...reading, continuousScroll: e.target.checked })}
-                      className="w-5 h-5 accent-[#663820] rounded cursor-pointer"
+                      className="w-5 h-5 accent-[var(--color-brand)] rounded cursor-pointer"
                     />
                   </div>
 
@@ -437,7 +635,7 @@ export default function SettingsPage() {
                       type="checkbox"
                       checked={reading.highlightToAsk}
                       onChange={(e) => setReading({ ...reading, highlightToAsk: e.target.checked })}
-                      className="w-5 h-5 accent-[#663820] rounded cursor-pointer"
+                      className="w-5 h-5 accent-[var(--color-brand)] rounded cursor-pointer"
                     />
                   </div>
                 </div>
@@ -466,7 +664,7 @@ export default function SettingsPage() {
                       onClick={() => setAi({ ...ai, explanationStyle: "concise" })}
                       className={`p-3.5 rounded-xl border text-left transition-all ${
                         ai.explanationStyle === "concise"
-                          ? "border-[#663820] bg-[#faf8f5] ring-1 ring-[#663820]"
+                          ? "border-[var(--color-brand)] bg-[#faf8f5] ring-1 ring-[var(--color-brand)]"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -479,7 +677,7 @@ export default function SettingsPage() {
                       onClick={() => setAi({ ...ai, explanationStyle: "socratic" })}
                       className={`p-3.5 rounded-xl border text-left transition-all ${
                         ai.explanationStyle === "socratic"
-                          ? "border-[#663820] bg-[#faf8f5] ring-1 ring-[#663820]"
+                          ? "border-[var(--color-brand)] bg-[#faf8f5] ring-1 ring-[var(--color-brand)]"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -492,7 +690,7 @@ export default function SettingsPage() {
                       onClick={() => setAi({ ...ai, explanationStyle: "comprehensive" })}
                       className={`p-3.5 rounded-xl border text-left transition-all ${
                         ai.explanationStyle === "comprehensive"
-                          ? "border-[#663820] bg-[#faf8f5] ring-1 ring-[#663820]"
+                          ? "border-[var(--color-brand)] bg-[#faf8f5] ring-1 ring-[var(--color-brand)]"
                           : "border-gray-200 hover:border-gray-300"
                       }`}
                     >
@@ -511,7 +709,7 @@ export default function SettingsPage() {
                     onChange={(e) =>
                       setAi({ ...ai, defaultQuizDifficulty: e.target.value as AISettings["defaultQuizDifficulty"] })
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#663820]"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-brand)]"
                   >
                     <option value="easy">Easy (Foundational Definitions & Facts)</option>
                     <option value="medium">Medium (Application & Problem-Solving)</option>
@@ -531,7 +729,7 @@ export default function SettingsPage() {
                       type="checkbox"
                       checked={ai.autoGenerateFlashcards}
                       onChange={(e) => setAi({ ...ai, autoGenerateFlashcards: e.target.checked })}
-                      className="w-5 h-5 accent-[#663820] rounded cursor-pointer"
+                      className="w-5 h-5 accent-[var(--color-brand)] rounded cursor-pointer"
                     />
                   </div>
                 </div>
@@ -566,7 +764,7 @@ export default function SettingsPage() {
                         onClick={() => setVoice({ ...voice, preferredVoice: v.id })}
                         className={`p-3.5 rounded-xl border text-left transition-all ${
                           voice.preferredVoice === v.id
-                            ? "border-[#663820] bg-[#faf8f5] ring-1 ring-[#663820]"
+                            ? "border-[var(--color-brand)] bg-[#faf8f5] ring-1 ring-[var(--color-brand)]"
                             : "border-gray-200 hover:border-gray-300"
                         }`}
                       >
@@ -591,7 +789,7 @@ export default function SettingsPage() {
                     step="0.1"
                     value={voice.speechRate}
                     onChange={(e) => setVoice({ ...voice, speechRate: parseFloat(e.target.value) })}
-                    className="w-full accent-[#663820] cursor-pointer"
+                    className="w-full accent-[var(--color-brand)] cursor-pointer"
                   />
                   <div className="flex justify-between text-xs text-gray-400 mt-1">
                     <span>0.8x (Deliberate)</span>

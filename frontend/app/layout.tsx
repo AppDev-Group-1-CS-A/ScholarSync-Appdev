@@ -35,7 +35,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              try {
+                var t = localStorage.getItem('scholarsync_accent_theme');
+                if (t && t !== 'brown') {
+                  document.documentElement.setAttribute('data-accent-theme', t);
+                }
+              } catch(e) {}
+            `,
+          }}
+        />
+      </head>
       <body
         className={`${ibmPlexSerif.variable} ${monaSans.variable} relative font-sans antialiased flex flex-col min-h-screen`}
       >

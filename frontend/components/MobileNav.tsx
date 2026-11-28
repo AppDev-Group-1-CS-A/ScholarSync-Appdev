@@ -100,7 +100,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
               href="/"
               onClick={closeMenu}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
-                pathname === "/" ? "bg-[#663820] text-white" : "text-[#212a3b] hover:bg-black/5"
+                pathname === "/" ? "bg-[var(--color-brand)] text-white" : "text-[#212a3b] hover:bg-black/5"
               }`}
             >
               <BookOpen size={18} />
@@ -112,7 +112,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
                 href="/books/new"
                 onClick={closeMenu}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
-                  pathname.startsWith("/books/new") ? "bg-[#663820] text-white" : "text-[#212a3b] hover:bg-black/5"
+                  pathname.startsWith("/books/new") ? "bg-[var(--color-brand)] text-white" : "text-[#212a3b] hover:bg-black/5"
                 }`}
               >
                 <PlusCircle size={18} />
@@ -125,7 +125,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
                 href="/settings"
                 onClick={closeMenu}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
-                  pathname.startsWith("/settings") ? "bg-[#663820] text-white" : "text-[#212a3b] hover:bg-black/5"
+                  pathname.startsWith("/settings") ? "bg-[var(--color-brand)] text-white" : "text-[#212a3b] hover:bg-black/5"
                 }`}
               >
                 <Settings size={18} />
@@ -138,7 +138,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
                 href="/admin"
                 onClick={closeMenu}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
-                  pathname.startsWith("/admin") ? "bg-[#663820] text-white" : "text-[#212a3b] hover:bg-black/5"
+                  pathname.startsWith("/admin") ? "bg-[var(--color-brand)] text-white" : "text-[#212a3b] hover:bg-black/5"
                 }`}
               >
                 <ShieldAlert size={18} />
