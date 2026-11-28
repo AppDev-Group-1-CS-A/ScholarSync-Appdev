@@ -557,7 +557,32 @@
     @apply flex-1 py-2 px-4 outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)];
   }
   .library-books-grid {
-    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 md:gap-x-10 gap-y-7 md:gap-y-9;
+    @apply grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 md:gap-x-10 gap-y-7 md:gap-y-9;
+  }
+
+  /* ============================================
+     MOBILE TOUCH TARGETS (MOB-01)
+     All interactive elements must be >= 44x44px
+     ============================================ */
+  @media (max-width: 767px) {
+    /* Minimum tap target for all buttons and links */
+    button:not([data-no-min-touch]),
+    a[role="button"],
+    [role="button"] {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    /* Prevent horizontal scroll globally */
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* Chat input bar: comfortable thumb typing area */
+    input[type="text"] {
+      font-size: 16px; /* prevents iOS auto-zoom on focus */
+    }
   }
   .library-empty-card {
     @apply bg-[var(--bg-secondary)] rounded-[14px] p-12 max-w-md mx-auto;

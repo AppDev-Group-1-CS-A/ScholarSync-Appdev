@@ -1257,7 +1257,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                   (isVoiceMode &&
                     (status === "connecting" || status === "starting"))
                 }
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-9 sm:w-9 bg-[#663820] text-white rounded-lg sm:rounded-xl hover:bg-[#7a4528] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-[44px] w-[44px] sm:h-9 sm:w-9 bg-[#663820] text-white rounded-lg sm:rounded-xl hover:bg-[#7a4528] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
               >
                 {isLoading ? (
                   <Loader2 size={16} className="animate-spin" />

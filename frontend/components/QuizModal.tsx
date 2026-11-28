@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import {
   Check,
   ChevronRight,
@@ -119,6 +119,37 @@ export default function QuizModal({
   const flipCard = useCallback(() => {
     setIsCardFlipped((prev) => !prev);
   }, []);
+
+  // ================= SWIPE GESTURE (MOBILE) =================
+  const touchStartX = useRef<number>(0);
+  const touchStartY = useRef<number>(0);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    const dy = e.changedTouches[0].clientY - touchStartY.current;
+    // Only handle horizontal swipes (dx dominant and > 50px threshold)
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (isCardFlipped) {
+        // Swipe right = Good, Swipe left = Again
+        rateCard(dx > 0 ? "good" : "again");
+      } else {
+        // When not flipped: swipe to navigate between cards
+        if (dx < 0 && queuePointer + 1 < cardQueue.length) {
+          setQueuePointer((p) => p + 1);
+        } else if (dx > 0 && queuePointer > 0) {
+          setQueuePointer((p) => p - 1);
+        }
+      }
+    } else if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      // Short tap = flip
+      flipCard();
+    }
+  };
 
   const rateCard = useCallback(
     (rating: "again" | "good" | "mastered") => {
@@ -480,8 +511,11 @@ export default function QuizModal({
                         ({masteredIds.size} mastered)
                       </span>
                     </span>
-                    <span className="text-[11px] font-mono opacity-60">
+                    <span className="text-[11px] font-mono opacity-60 hidden sm:inline">
                       Press [Space] to flip
+                    </span>
+                    <span className="text-[11px] font-mono opacity-60 sm:hidden">
+                      Tap to flip · Swipe ← → to rate
                     </span>
                   </div>
 
@@ -498,6 +532,8 @@ export default function QuizModal({
                 {/* The Interactive Flashcard Surface */}
                 <div
                   onClick={flipCard}
+                  onTouchStart={handleTouchStart}
+                  onTouchEnd={handleTouchEnd}
                   className={`group relative min-h-[280px] sm:min-h-[320px] rounded-2xl sm:rounded-3xl border p-6 sm:p-8 cursor-pointer select-none transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${
                     isCardFlipped
                       ? currentStyle.flashcardBack
