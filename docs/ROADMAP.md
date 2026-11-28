@@ -27,16 +27,13 @@ flowchart LR
 
 ---
 
-## 🔮 Sprint 3 Work Packages (Staggered GitHub Roadmap)
+## 🔮 Sprint 3 Work Packages (Forward Roadmap)
 
 | Issue # | Task Code | Work Package | Assignee | Priority | Roadmap Window | Acceptance Criteria |
 |:---:|:---:|:---|:---|:---:|:---:|:---|
 | **#50** | **[FE-04]** | **User Preferences & App Settings Hub** | Aron / Jerlyn / Sales | `High` | Nov 28 – Dec 02 | Standalone `/settings` view with persistent theme defaults, AI tone selection, and mobile layout. |
-| **#52** | **[EXP-01]** | **Study Notes & Summary Export** | Aron / Jerlyn | `Medium` | Dec 01 – Dec 05 | Export AI chapter summaries & quizzes as `.md` and `.pdf` files. |
-| **#53** | **[MOB-02]** | **Capacitor Android Packaging (.apk)** | Vincel / Keith | `High` | Dec 04 – Dec 09 | Build signed APK, test offline document cache on physical Android device. |
-| **#54** | **[VOICE-02]** | **Voice Telemetry & Session Transcripts** | Sales / Vincel | `Medium` | Dec 06 – Dec 10 | Dashboard view of total call minutes, past logs, and tutor transcripts. |
-| **#55** | **[QA-03]** | **Automated E2E Regression Suite** | Cristyl / Vencie | `High` | Dec 08 – Dec 12 | Jest & Supertest automated smoke test suite for all 10 REST endpoints. |
-| **#56** | **[DOCS-03]** | **Final Presentation Deck & Demo Script** | Full Team | `High` | Dec 11 – Dec 15 | 10-minute rehearsed team slide deck and live feature demonstration script. |
+
+*(Remaining Sprint 3 work packages to be scheduled and assigned by team leadership)*
 
 ---
 
