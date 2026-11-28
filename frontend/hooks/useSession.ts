@@ -49,9 +49,7 @@ export function useSession() {
 
     const email = user.primaryEmailAddress?.emailAddress || "";
     const adminEmails = [
-      "keith.admin.study@gmail.com",
-      "keithbrianlaranjo82@gmail.com",
-      "keithbrianlaranjo@gmail.com",
+      "admin@gmail.com",
     ];
     const role = adminEmails.includes(email.toLowerCase()) ? "admin" : "user";
 
