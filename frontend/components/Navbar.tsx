@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useSession } from "@/hooks/useSession";
 import { SignOutButton } from "@clerk/nextjs";
-import { LogOut, User, ShieldAlert } from "lucide-react";
+import { LogOut, User, ShieldAlert, Settings } from "lucide-react";
 import MobileNav from "@/components/MobileNav";
 
 const Navbar = () => {
@@ -74,6 +74,21 @@ const Navbar = () => {
             </Link>
           )}
 
+          {/* Settings Link */}
+          {status === "authenticated" && (
+            <Link
+              href="/settings"
+              className={cn(
+                "nav-link-base",
+                pathName.startsWith("/settings")
+                  ? "nav-link-active"
+                  : "text-black hover:opacity-70",
+              )}
+            >
+              Settings
+            </Link>
+          )}
+
           <div className="flex gap-7.5 items-center ml-4">
             {status === "unauthenticated" && (
               <>
@@ -109,6 +124,18 @@ const Navbar = () => {
                     {session?.firstName} {isAdmin && "(Admin)"}
                   </span>
                 </div>
+                <Link
+                  href="/settings"
+                  className={cn(
+                    "p-2 rounded-full transition-colors",
+                    pathName.startsWith("/settings")
+                      ? "text-[#663820] bg-black/5"
+                      : "text-gray-500 hover:text-[#663820] hover:bg-black/5",
+                  )}
+                  title="Preferences & Settings"
+                >
+                  <Settings size={20} />
+                </Link>
                 {session?.userId === "admin_standalone" ? (
                   <button
                     onClick={async () => {

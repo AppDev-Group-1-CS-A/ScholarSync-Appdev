@@ -31,6 +31,7 @@ flowchart LR
 
 | Task Code | Work Package | Assignee | Priority | Target SLA | Acceptance Criteria |
 |:---:|:---|:---|:---:|:---:|:---|
+| **[FE-04]** | **User Preferences & App Settings Hub** | Aron / Jerlyn / Sales | `High` | 3 Days | Standalone `/settings` view with persistent theme defaults, AI tone selection, and mobile layout (Issue #50). |
 | **[EXP-01]** | **Study Notes & Summary Export** | Aron / Jerlyn | `Medium` | 3 Days | Export AI chapter summaries & quizzes as `.md` and `.pdf` files. |
 | **[VOICE-02]** | **Voice Telemetry & Session Transcripts** | Vencie / Vincel | `Medium` | 4 Days | Dashboard view of total call minutes, past logs, and tutor transcripts. |
 | **[MOB-02]** | **Capacitor Android Packaging (.apk)** | Vincel / Keith | `High` | 5 Days | Build signed APK, test offline document cache on physical Android device. |

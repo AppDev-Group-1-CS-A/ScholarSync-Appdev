@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, BookOpen, PlusCircle, LogOut, ShieldAlert, User } from "lucide-react";
+import { Menu, X, BookOpen, PlusCircle, LogOut, ShieldAlert, User, Settings } from "lucide-react";
 import { SignOutButton } from "@clerk/nextjs";
 
 interface MobileNavProps {
@@ -117,6 +117,19 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
               >
                 <PlusCircle size={18} />
                 <span>Upload New Book</span>
+              </Link>
+            )}
+
+            {status === "authenticated" && (
+              <Link
+                href="/settings"
+                onClick={closeMenu}
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors ${
+                  pathname.startsWith("/settings") ? "bg-[#663820] text-white" : "text-[#212a3b] hover:bg-black/5"
+                }`}
+              >
+                <Settings size={18} />
+                <span>Settings</span>
               </Link>
             )}
 
