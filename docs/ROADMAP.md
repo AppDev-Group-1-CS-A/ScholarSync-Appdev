@@ -27,17 +27,16 @@ flowchart LR
 
 ---
 
-## 🔮 Sprint 3 Work Packages (Forward Roadmap)
+## 🔮 Sprint 3 Work Packages (Staggered GitHub Roadmap)
 
-| Task Code | Work Package | Assignee | Priority | Target SLA | Acceptance Criteria |
-|:---:|:---|:---|:---:|:---:|:---|
-| **[FE-04]** | **User Preferences & App Settings Hub** | Aron / Jerlyn / Sales | `High` | 3 Days | Standalone `/settings` view with persistent theme defaults, AI tone selection, and mobile layout (Issue #50). |
-| **[EXP-01]** | **Study Notes & Summary Export** | Aron / Jerlyn | `Medium` | 3 Days | Export AI chapter summaries & quizzes as `.md` and `.pdf` files. |
-| **[VOICE-02]** | **Voice Telemetry & Session Transcripts** | Vencie / Vincel | `Medium` | 4 Days | Dashboard view of total call minutes, past logs, and tutor transcripts. |
-| **[MOB-02]** | **Capacitor Android Packaging (.apk)** | Vincel / Keith | `High` | 5 Days | Build signed APK, test offline document cache on physical Android device. |
-| **[DESK-01]** | **Electron Native Desktop Shell** | Keith Brian | `Low` | 4 Days | Package Windows desktop `.exe` installer with native window menu. |
-| **[QA-03]** | **Automated E2E Regression Suite** | Cristyl / Vencie | `High` | 4 Days | Jest & Supertest automated smoke test suite for all 10 REST endpoints. |
-| **[DOCS-03]** | **Final Presentation Deck & Demo Script** | Full Team | `High` | 3 Days | 10-minute rehearsed team slide deck and live feature demonstration script. |
+| Issue # | Task Code | Work Package | Assignee | Priority | Roadmap Window | Acceptance Criteria |
+|:---:|:---:|:---|:---|:---:|:---:|:---|
+| **#50** | **[FE-04]** | **User Preferences & App Settings Hub** | Aron / Jerlyn / Sales | `High` | Nov 28 – Dec 02 | Standalone `/settings` view with persistent theme defaults, AI tone selection, and mobile layout. |
+| **#52** | **[EXP-01]** | **Study Notes & Summary Export** | Aron / Jerlyn | `Medium` | Dec 01 – Dec 05 | Export AI chapter summaries & quizzes as `.md` and `.pdf` files. |
+| **#53** | **[MOB-02]** | **Capacitor Android Packaging (.apk)** | Vincel / Keith | `High` | Dec 04 – Dec 09 | Build signed APK, test offline document cache on physical Android device. |
+| **#54** | **[VOICE-02]** | **Voice Telemetry & Session Transcripts** | Sales / Vincel | `Medium` | Dec 06 – Dec 10 | Dashboard view of total call minutes, past logs, and tutor transcripts. |
+| **#55** | **[QA-03]** | **Automated E2E Regression Suite** | Cristyl / Vencie | `High` | Dec 08 – Dec 12 | Jest & Supertest automated smoke test suite for all 10 REST endpoints. |
+| **#56** | **[DOCS-03]** | **Final Presentation Deck & Demo Script** | Full Team | `High` | Dec 11 – Dec 15 | 10-minute rehearsed team slide deck and live feature demonstration script. |
 
 ---
 

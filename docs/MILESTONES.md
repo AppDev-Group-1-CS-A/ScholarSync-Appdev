@@ -17,12 +17,17 @@
 ---
 
 ## 🛠️ Milestone 3: Polish & Cross-Platform Packaging (Sprint 3)
-* **Status:** In Progress • Nov 13 – Dec 05, 2026
+* **Status:** In Progress • Nov 28 – Dec 15, 2026
 * **Objective:** Polish mobile responsiveness, build centralized Settings, package Android APK, and complete E2E testing.
 
-| Issue | Feature / Deliverable | Assignee | Priority | Status |
-|:---:|:---|:---|:---:|:---:|
-| **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | In Progress |
+| Issue | Feature / Deliverable | Assignee | Priority | Target Window | Status |
+|:---:|:---|:---|:---:|:---:|:---:|
+| **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | Nov 28 – Dec 02 | In Review (PR #51) |
+| **#52** | `[EXP-01]` Study Notes & Summary Export (.md / .pdf) | Aron / Jerlyn | Medium | Dec 01 – Dec 05 | Ready / Backlog |
+| **#53** | `[MOB-02]` Capacitor Android APK Packaging | Vincel / Keith | High | Dec 04 – Dec 09 | Backlog |
+| **#54** | `[VOICE-02]` Voice Telemetry & Session Transcripts | Sales / Vincel | Medium | Dec 06 – Dec 10 | Backlog |
+| **#55** | `[QA-03]` Automated E2E Regression Runner & Postman Suite | Cristyl (QA) | High | Dec 08 – Dec 12 | Backlog |
+| **#56** | `[DOCS-03]` Final Presentation Deck & Live Demo Script | Full Team | High | Dec 11 – Dec 15 | Backlog |
 
 ---
 
