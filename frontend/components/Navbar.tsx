@@ -116,7 +116,7 @@ const Navbar = () => {
                       await logoutAdmin();
                       window.location.href = "/admin-login";
                     }}
-                    className="p-2 text-gray-500 hover:text-red-600 transition-colors"
+                    className="min-h-11 min-w-11 p-2 text-gray-500 hover:text-red-600 transition-colors"
                     title="Admin Logout"
                   >
                     <LogOut size={20} />
@@ -124,7 +124,7 @@ const Navbar = () => {
                 ) : (
                   <SignOutButton redirectUrl="/sign-in">
                     <button
-                      className="p-2 text-gray-500 hover:text-red-600 transition-colors"
+                      className="min-h-11 min-w-11 p-2 text-gray-500 hover:text-red-600 transition-colors"
                       title="Logout"
                     >
                       <LogOut size={20} />

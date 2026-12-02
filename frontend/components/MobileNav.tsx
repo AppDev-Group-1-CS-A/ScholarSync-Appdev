@@ -49,7 +49,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="p-2 rounded-xl text-[#212a3b] hover:bg-black/5 transition-colors"
+        className="min-h-11 min-w-11 p-2.5 rounded-xl text-[#212a3b] hover:bg-black/5 transition-colors"
         aria-label="Open mobile menu"
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-drawer"
@@ -87,7 +87,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
             <button
               type="button"
               onClick={closeMenu}
-              className="p-1.5 rounded-lg hover:bg-black/5 text-[#212a3b]"
+              className="min-h-11 min-w-11 p-2.5 rounded-lg hover:bg-black/5 text-[#212a3b]"
               aria-label="Close menu"
             >
               <X size={20} />

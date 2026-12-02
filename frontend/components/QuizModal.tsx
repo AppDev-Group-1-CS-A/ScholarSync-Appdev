@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef, type TouchEvent } from "react";
 import {
   Check,
   ChevronRight,
@@ -72,6 +72,8 @@ export default function QuizModal({
   const [isCardFlipped, setIsCardFlipped] = useState(false);
   const [masteredIds, setMasteredIds] = useState<Set<number>>(() => new Set());
   const [isDeckComplete, setIsDeckComplete] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+  const ignoreCardClick = useRef(false);
 
   const totalCards = quiz.questions.length;
   const currentCardIdx = cardQueue[queuePointer] ?? 0;
@@ -148,6 +150,35 @@ export default function QuizModal({
     setIsCardFlipped(false);
     setMasteredIds(new Set());
     setIsDeckComplete(false);
+  };
+
+  const handleCardTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    touchStartX.current = event.touches[0]?.clientX ?? null;
+  };
+
+  const handleCardTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartX.current;
+    const endX = event.changedTouches[0]?.clientX;
+    touchStartX.current = null;
+    if (startX === null || endX === undefined) return;
+
+    const deltaX = endX - startX;
+    if (Math.abs(deltaX) < 50) return;
+
+    event.preventDefault();
+    ignoreCardClick.current = true;
+    window.setTimeout(() => {
+      ignoreCardClick.current = false;
+    }, 500);
+    rateCard(deltaX < 0 ? "again" : "mastered");
+  };
+
+  const handleCardClick = () => {
+    if (ignoreCardClick.current) {
+      ignoreCardClick.current = false;
+      return;
+    }
+    flipCard();
   };
 
   // ================= KEYBOARD NAVIGATION =================
@@ -319,11 +350,11 @@ export default function QuizModal({
   const currentStyle = modalStyles[theme] || modalStyles.light;
 
   const outerWrapperClass = isEmbedded
-    ? "flex-1 w-full h-full overflow-y-auto p-3 sm:p-6 lg:p-8 flex justify-center items-start animate-in fade-in duration-200"
+    ? "flex-1 w-full h-full overflow-y-auto p-4 sm:p-6 lg:p-8 flex justify-center items-start animate-in fade-in duration-200"
     : "fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-3 sm:p-5 backdrop-blur-md animate-in fade-in duration-200";
 
   const cardClass = isEmbedded
-    ? `relative w-full max-w-3xl rounded-2xl sm:rounded-3xl border p-5 sm:p-8 transition-colors shadow-sm ${currentStyle.card}`
+    ? `relative w-full max-w-3xl rounded-2xl sm:rounded-3xl border p-4 sm:p-8 transition-colors shadow-sm ${currentStyle.card}`
     : `relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl sm:rounded-3xl border p-5 sm:p-8 transition-colors ${currentStyle.card}`;
 
   return (
@@ -497,8 +528,10 @@ export default function QuizModal({
 
                 {/* The Interactive Flashcard Surface */}
                 <div
-                  onClick={flipCard}
-                  className={`group relative min-h-[280px] sm:min-h-[320px] rounded-2xl sm:rounded-3xl border p-6 sm:p-8 cursor-pointer select-none transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${
+                  onClick={handleCardClick}
+                  onTouchStart={handleCardTouchStart}
+                  onTouchEnd={handleCardTouchEnd}
+                  className={`group relative -mx-4 w-[calc(100%+2rem)] min-h-[280px] sm:min-h-[320px] rounded-2xl sm:rounded-3xl border p-4 md:mx-0 md:w-full md:p-8 cursor-pointer select-none touch-pan-y transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${
                     isCardFlipped
                       ? currentStyle.flashcardBack
                       : currentStyle.flashcardFront
@@ -506,11 +539,11 @@ export default function QuizModal({
                 >
                   {/* Card Top Pill */}
                   <div className="flex items-center justify-between pb-3 border-b border-black/5 dark:border-white/5">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider opacity-60">
+                    <span className="inline-flex items-center gap-1 text-sm font-bold uppercase tracking-wider opacity-60">
                       <Layers size={13} />
                       {isCardFlipped ? "Answer & Definition" : "Concept & Prompt"}
                     </span>
-                    <span className="text-[11px] font-semibold opacity-50 flex items-center gap-1 group-hover:opacity-100 transition-opacity">
+                    <span className="text-sm font-semibold opacity-50 flex items-center gap-1 group-hover:opacity-100 transition-opacity">
                       <Repeat size={12} />
                       Flip Card
                     </span>
@@ -521,7 +554,7 @@ export default function QuizModal({
                     {!isCardFlipped ? (
                       /* FRONT: The Question / Prompt */
                       <div className="space-y-2 animate-in fade-in duration-150">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        <span className="text-sm font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                           Active Recall Prompt:
                         </span>
                         <h3 className="text-lg sm:text-xl font-bold leading-relaxed">
@@ -532,7 +565,7 @@ export default function QuizModal({
                       /* BACK: Direct Correct Answer + Explanation */
                       <div className="space-y-4 animate-in fade-in duration-150">
                         <div>
-                          <span className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                          <span className="text-sm font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                             Key Term / Correct Answer:
                           </span>
                           <h3 className="text-lg sm:text-xl font-extrabold text-emerald-800 dark:text-emerald-300 leading-snug mt-1">
@@ -540,8 +573,8 @@ export default function QuizModal({
                           </h3>
                         </div>
 
-                        <div className={`p-3.5 rounded-xl border text-xs sm:text-sm leading-relaxed ${currentStyle.explanationBox}`}>
-                          <p className={`font-bold mb-1 flex items-center gap-1.5 text-xs ${currentStyle.explanationHeading}`}>
+                        <div className={`p-3.5 rounded-xl border text-base leading-relaxed ${currentStyle.explanationBox}`}>
+                          <p className={`font-bold mb-1 flex items-center gap-1.5 text-sm ${currentStyle.explanationHeading}`}>
                             <Lightbulb size={13} />
                             Textbook Context:
                           </p>
@@ -552,7 +585,7 @@ export default function QuizModal({
                   </div>
 
                   {/* Card Bottom Hint */}
-                  <div className="pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[11px] opacity-60">
+                  <div className="pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-sm opacity-60">
                     <span>
                       {!isCardFlipped
                         ? "Tap card to reveal answer"

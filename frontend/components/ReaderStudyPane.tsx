@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { IBook } from "@/types";
 import { ReaderTheme } from "./ReaderAppearanceControls";
 import { getBookSummary, getPracticeQuiz } from "@/lib/actions/chat.actions";
@@ -13,6 +13,8 @@ import {
   ExternalLink,
   CheckCircle2,
   Brain,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
@@ -41,6 +43,9 @@ export default function ReaderStudyPane({
   isQuizLoading: externalIsQuizLoading,
 }: ReaderStudyPaneProps) {
   const [activeTab, setActiveTab] = useState<"summary" | "info">("summary");
+  const [isMobileExpanded, setIsMobileExpanded] = useState(false);
+  const touchStartY = useRef<number | null>(null);
+  const ignoreSheetClick = useRef(false);
 
   // Summary State
   const [summary, setSummary] = useState<string>("");
@@ -169,12 +174,55 @@ export default function ReaderStudyPane({
 
   return (
     <div
-      className={`h-full flex flex-col overflow-hidden transition-colors duration-300 ${currentStyles.body}`}
+      className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden h-[min(70dvh,560px)] rounded-t-2xl shadow-2xl transition-transform duration-300 md:relative md:inset-auto md:z-auto md:h-full md:rounded-none md:shadow-none md:translate-y-0 ${
+        isMobileExpanded
+          ? "translate-y-0"
+          : "translate-y-[calc(100%-3.5rem)]"
+      } ${currentStyles.body}`}
     >
-      {/* Pane Tabs Header */}
-      <div
-        className={`px-4 py-2.5 flex items-center justify-between border-b transition-colors duration-300 shrink-0 ${currentStyles.header}`}
+      <button
+        type="button"
+        aria-expanded={isMobileExpanded}
+        onClick={() => {
+          if (ignoreSheetClick.current) {
+            ignoreSheetClick.current = false;
+            return;
+          }
+          setIsMobileExpanded((expanded) => !expanded);
+        }}
+        onTouchStart={(event) => {
+          touchStartY.current = event.touches[0]?.clientY ?? null;
+        }}
+        onTouchEnd={(event) => {
+          const startY = touchStartY.current;
+          const endY = event.changedTouches[0]?.clientY;
+          touchStartY.current = null;
+          if (startY === null || endY === undefined) return;
+
+          const deltaY = endY - startY;
+          if (Math.abs(deltaY) > 35) {
+            event.preventDefault();
+            ignoreSheetClick.current = true;
+            window.setTimeout(() => {
+              ignoreSheetClick.current = false;
+            }, 500);
+            setIsMobileExpanded(deltaY < 0);
+          }
+        }}
+        className={`relative w-full h-14 px-4 flex items-center justify-between md:hidden ${currentStyles.header} touch-none`}
       >
+        <span className="w-10 h-1 bg-gray-400 rounded-full mx-auto mb-2 absolute left-1/2 -translate-x-1/2 top-2" />
+        <span className="mt-2 text-sm font-bold">Study guide</span>
+        {isMobileExpanded ? <ChevronDown size={18} className="mt-2" /> : <ChevronUp size={18} className="mt-2" />}
+      </button>
+
+      <div
+        className={`${isMobileExpanded ? "flex" : "hidden"} md:flex flex-col flex-1 min-h-0 overflow-hidden ${currentStyles.body}`}
+      >
+        {/* Pane Tabs Header */}
+        <div
+          className={`px-4 py-2.5 flex items-center justify-between border-b transition-colors duration-300 shrink-0 ${currentStyles.header}`}
+        >
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5">
           <button
             type="button"
@@ -445,6 +493,7 @@ export default function ReaderStudyPane({
             </div>
           </div>
         )}
+      </div>
       </div>
 
       {!onOpenFlashcards && practiceQuiz && (
