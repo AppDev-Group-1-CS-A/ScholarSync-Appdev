@@ -46,7 +46,7 @@ export default function SeedDemoButton({
       <button
         onClick={handleSeed}
         disabled={loading}
-        className={`inline-flex items-center gap-2 px-6 py-3 bg-[#663820] text-white rounded-xl font-bold hover:bg-[#7a4528] transition-all disabled:opacity-50 shadow-sm ${className}`}
+        className={`inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-brand)] text-white rounded-xl font-bold hover:bg-[var(--color-brand-hover)] transition-all disabled:opacity-50 shadow-sm ${className}`}
       >
         {loading ? (
           <Loader2 size={18} className="animate-spin" />
@@ -63,7 +63,7 @@ export default function SeedDemoButton({
       <button
         onClick={handleSeed}
         disabled={loading}
-        className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[#663820] hover:text-[#7a4528] underline transition-colors disabled:opacity-50 ${className}`}
+        className={`inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--color-brand)] hover:text-[var(--color-brand-hover)] underline transition-colors disabled:opacity-50 ${className}`}
       >
         {loading ? (
           <Loader2 size={14} className="animate-spin" />
@@ -79,12 +79,12 @@ export default function SeedDemoButton({
     <button
       onClick={handleSeed}
       disabled={loading}
-      className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#663820]/20 text-[#663820] font-bold hover:bg-[#fbf4ea] transition-all shadow-sm disabled:opacity-50 ${className}`}
+      className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[var(--color-brand)]/20 text-[var(--color-brand)] font-bold hover:bg-[var(--color-brand-soft)]/30 transition-all shadow-sm disabled:opacity-50 ${className}`}
     >
       {loading ? (
         <Loader2 size={18} className="animate-spin" />
       ) : (
-        <Sparkles size={18} className="text-[#663820]" />
+        <Sparkles size={18} className="text-[var(--color-brand)]" />
       )}
       {loading ? "Seeding Demo..." : "Load Demo Textbook"}
     </button>

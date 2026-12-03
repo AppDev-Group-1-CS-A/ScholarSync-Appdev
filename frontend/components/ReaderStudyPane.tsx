@@ -131,25 +131,25 @@ export default function ReaderStudyPane({
   // Theme-aware styles for the Study Pane
   const themeStyles = {
     light: {
-      header: "bg-[#f3e4c7] border-black/10 text-[#212a3b]",
-      tabActive: "bg-white text-[#663820] shadow-xs font-bold",
+      header: "bg-[var(--color-brand-soft)] border-black/10 text-[#212a3b]",
+      tabActive: "bg-white text-[var(--color-brand)] shadow-xs font-bold",
       tabInactive: "text-[#212a3b]/70 hover:text-[#212a3b] hover:bg-black/5",
       body: "bg-[#faf8f5] text-[#212a3b]",
       card: "bg-white border-black/10 shadow-xs",
       cardAccent: "bg-[#fffaf0] border-[#eed8b6]",
-      quoteBtn: "hover:bg-[#f3e4c7] text-[#663820]",
-      termPill: "bg-[#f3e4c7] text-[#663820]",
+      quoteBtn: "hover:bg-[var(--color-brand-soft)] text-[var(--color-brand)]",
+      termPill: "bg-[var(--color-brand-soft)] text-[var(--color-brand)]",
       badge: "bg-black/5 text-gray-600",
     },
     sepia: {
       header: "bg-[#eed8b6] border-[#dec8a0] text-[#433422]",
-      tabActive: "bg-[#fff8ea] text-[#663820] shadow-xs font-bold",
+      tabActive: "bg-[#fff8ea] text-[var(--color-brand)] shadow-xs font-bold",
       tabInactive: "text-[#433422]/70 hover:text-[#433422] hover:bg-black/5",
       body: "bg-[#f5ead2] text-[#433422]",
       card: "bg-[#fff8ea] border-[#dec8a0] shadow-xs",
       cardAccent: "bg-[#fef4e0] border-[#dec8a0]",
-      quoteBtn: "hover:bg-[#eed8b6] text-[#663820]",
-      termPill: "bg-[#eed8b6] text-[#663820]",
+      quoteBtn: "hover:bg-[#eed8b6] text-[var(--color-brand)]",
+      termPill: "bg-[#eed8b6] text-[var(--color-brand)]",
       badge: "bg-[#e8d5b5] text-[#5c4731]",
     },
     dark: {
@@ -245,7 +245,7 @@ export default function ReaderStudyPane({
               <div
                 className={`p-8 rounded-2xl text-center border flex flex-col items-center justify-center space-y-4 ${currentStyles.card}`}
               >
-                <div className="w-14 h-14 rounded-2xl bg-[#663820] text-white flex items-center justify-center shadow-lg">
+                <div className="w-14 h-14 rounded-2xl bg-[var(--color-brand)] text-white flex items-center justify-center shadow-lg">
                   <Sparkles size={28} />
                 </div>
                 <div>
@@ -260,7 +260,7 @@ export default function ReaderStudyPane({
                 <button
                   type="button"
                   onClick={loadSummary}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#663820] text-white text-sm font-bold shadow-md hover:bg-[#7a4528] hover:scale-105 active:scale-95 transition-all"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[var(--color-brand)] text-white text-sm font-bold shadow-md hover:bg-[var(--color-brand-hover)] hover:scale-105 active:scale-95 transition-all"
                 >
                   <Sparkles size={16} />
                   <span>Generate Study Summary</span>
@@ -299,14 +299,14 @@ export default function ReaderStudyPane({
                       Study Summary for: <strong>{book.title}</strong>
                     </span>
                   </div>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#663820] text-white shrink-0">
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[var(--color-brand)] text-white shrink-0">
                     AI Generated
                   </span>
                 </div>
 
                 <div
                   style={{ fontSize: `${fontSize}px`, lineHeight: 1.6 }}
-                  className={`p-6 rounded-2xl border leading-relaxed prose prose-sm max-w-none prose-headings:font-serif prose-headings:font-bold prose-h3:text-base prose-strong:text-[#663820] dark:prose-strong:text-[#f5a97f] ${currentStyles.card}`}
+                  className={`p-6 rounded-2xl border leading-relaxed prose prose-sm max-w-none prose-headings:font-serif prose-headings:font-bold prose-h3:text-base prose-strong:text-[var(--color-brand)] dark:prose-strong:text-[#f5a97f] ${currentStyles.card}`}
                 >
                   <div className="whitespace-pre-wrap">{summary}</div>
                 </div>

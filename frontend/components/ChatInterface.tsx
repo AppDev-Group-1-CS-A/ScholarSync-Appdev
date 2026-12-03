@@ -244,29 +244,29 @@ const ChatInterface = ({ book }: { book: IBook }) => {
       header: "bg-[#f3e4c7] border-black/10 text-[#212a3b]",
       headerSubtitle: "text-gray-500",
       sidebar: "bg-[#fdfcf9] border-black/10 text-[#212a3b]",
-      sidebarHeader: "bg-[#f3e4c7] border-black/10 text-[#212a3b]",
+      sidebarHeader: "bg-[var(--color-brand-soft)] border-black/10 text-[#212a3b]",
       sidebarFooter: "bg-[#f7f3eb] border-black/10 text-[#212a3b]",
-      tabActive: "bg-white text-[#663820] shadow-xs font-bold",
+      tabActive: "bg-white text-[var(--color-brand)] shadow-xs font-bold",
       tabInactive: "text-[#212a3b]/70 hover:text-[#212a3b] hover:bg-black/5",
-      workspaceActive: "bg-white text-[#663820] shadow-xs font-bold",
+      workspaceActive: "bg-white text-[var(--color-brand)] shadow-xs font-bold",
       workspaceInactive: "text-[#212a3b]/70 hover:text-[#212a3b] hover:bg-black/5",
       sessionActive:
-        "bg-[#f3e4c7] text-[#663820] font-bold shadow-xs border border-[#dec8a0]",
+        "bg-[var(--color-brand-soft)] text-[var(--color-brand)] font-bold shadow-xs border border-[#dec8a0]",
       sessionInactive:
         "hover:bg-black/5 text-[#212a3b] border border-transparent",
       messagesBg: "bg-[#fafafa]",
       emptyHeading: "text-[#212a3b]",
       emptySubtext: "text-[#3d485e]",
       promptCard:
-        "bg-white hover:border-[#663820] hover:bg-[#fff9f0] border-black/5 text-[#212a3b]",
+        "bg-white hover:border-[var(--color-brand)] hover:bg-[#fff9f0] border-black/5 text-[#212a3b]",
       assistantBubble:
-        "bg-white text-[#212a3b] border border-black/5 prose-strong:text-[#663820]",
+        "bg-white text-[#212a3b] border border-black/5 prose-strong:text-[var(--color-brand)]",
       userBubble: "bg-[#212a3b] text-white",
       userAvatar: "bg-[#212a3b] text-white",
-      assistantAvatar: "bg-[#663820] text-white",
+      assistantAvatar: "bg-[var(--color-brand)] text-white",
       footer: "bg-white border-black/5",
       inputField:
-        "bg-gray-50 border-gray-200 text-[#212a3b] placeholder-gray-400 focus:bg-white focus:ring-[#663820]",
+        "bg-gray-50 border-gray-200 text-[#212a3b] placeholder-gray-400 focus:bg-white focus:ring-[var(--color-brand)]",
       footerSubtext: "text-gray-400",
       loadingBubble: "bg-white border border-black/5",
     },
@@ -744,7 +744,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           <button
             type="button"
             onClick={handleNewChat}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#663820] hover:bg-[#7a4427] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer group"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[var(--color-brand)] hover:bg-[var(--color-brand-hover)] text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer group"
           >
             <Plus
               size={15}
@@ -979,7 +979,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
               onClick={toggleVoiceMode}
               className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
                 isVoiceMode
-                  ? "bg-[#663820] text-white shadow-sm"
+                  ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : theme === "dark"
                     ? "bg-[#24273a] text-[#cad3f5] hover:bg-[#363a4f] border border-[#363a4f]"
                     : theme === "sepia"
@@ -1026,7 +1026,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           !currentAssistantMessage &&
           !currentUserMessage ? (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto py-8">
-              <div className="bg-[#663820] p-4 sm:p-5 rounded-3xl mb-4 sm:mb-6 shadow-lg rotate-2">
+              <div className="bg-[var(--color-brand)] p-4 sm:p-5 rounded-3xl mb-4 sm:mb-6 shadow-lg rotate-2">
                 <GraduationCap size={36} className="text-white" />
               </div>
               <h1
@@ -1038,7 +1038,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                 className={`text-sm sm:text-base mb-8 leading-relaxed max-w-md ${currentStyles.emptySubtext}`}
               >
                 I've analyzed{" "}
-                <span className="font-bold text-[#663820] dark:text-[#f5a97f]">
+                <span className="font-bold text-[var(--color-brand)] dark:text-[#f5a97f]">
                   "{book.title}"
                 </span>{" "}
                 and I'm ready to help you study, summarize, and master the
@@ -1050,7 +1050,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                   <button
                     onClick={() => startVapi()}
                     disabled={status === "connecting"}
-                    className="flex items-center gap-3 px-6 py-3.5 bg-[#663820] text-white rounded-2xl font-bold text-base shadow-xl hover:bg-[#7a4528] hover:scale-105 transition-all group"
+                    className="flex items-center gap-3 px-6 py-3.5 bg-[var(--color-brand)] text-white rounded-2xl font-bold text-base shadow-xl hover:bg-[var(--color-brand-hover)] hover:scale-105 transition-all group"
                   >
                     {status === "connecting" ? (
                       <>
@@ -1257,7 +1257,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                   (isVoiceMode &&
                     (status === "connecting" || status === "starting"))
                 }
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-9 sm:w-9 bg-[#663820] text-white rounded-lg sm:rounded-xl hover:bg-[#7a4528] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-9 sm:w-9 bg-[var(--color-brand)] text-white rounded-lg sm:rounded-xl hover:bg-[var(--color-brand-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
               >
                 {isLoading ? (
                   <Loader2 size={16} className="animate-spin" />

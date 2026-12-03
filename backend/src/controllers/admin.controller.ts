@@ -110,12 +110,10 @@ export const syncUser = async (req: Request, res: Response) => {
     }
 
     const adminEmails = [
-      "keith.admin.study@gmail.com",
-      "keithbrianlaranjo82@gmail.com",
-      "keithbrianlaranjo@gmail.com",
+      "admin@gmail.com",
     ];
 
-    const role = adminEmails.includes(email.toLowerCase()) ? "admin" : undefined;
+    const role = adminEmails.includes(email.toLowerCase()) ? "admin" : "user";
 
     const user = await User.findOneAndUpdate(
       { $or: [{ clerkId }, { email }] },
@@ -125,7 +123,7 @@ export const syncUser = async (req: Request, res: Response) => {
           firstName: firstName || "Scholar",
           lastName: lastName || "User",
           email,
-          ...(role ? { role } : {}),
+          role,
         },
         $setOnInsert: { status: "active" },
       },

@@ -98,8 +98,8 @@ export default async function AdminDashboard() {
                   </td>
                   <td className="px-8 py-6">
                     <div className="flex items-center justify-end gap-2">
-                      {/* ROLE TOGGLE (Except for master admin email itself if desired, but we check ID) */}
-                      {user.email !== 'keith.admin.study@gmail.com' && (
+                      {/* ROLE TOGGLE (Except for master admin email itself) */}
+                      {user.email !== 'admin@gmail.com' && (
                         <>
                           <form action={async () => {
                             "use server";

@@ -48,10 +48,10 @@ const Page = async ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 border-b border-black/5 pb-6 gap-4">
               <div className="flex items-center gap-3">
                 <h2 className="text-2xl font-bold text-[#212a3b] flex items-center gap-3">
-                  <Layers size={24} className="text-[#663820]" />
+                  <Layers size={24} className="text-[var(--color-brand)]" />
                   Library Overview
                 </h2>
-                <span className="text-xs font-semibold bg-[#663820]/10 text-[#663820] px-2.5 py-1 rounded-full">
+                <span className="text-xs font-semibold bg-[var(--color-brand)]/10 text-[var(--color-brand)] px-2.5 py-1 rounded-full">
                   {dbBooks.length} {dbBooks.length === 1 ? "material" : "materials"}
                 </span>
               </div>
@@ -98,7 +98,7 @@ const Page = async ({
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <Link
                       href="/books/new"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#663820] text-white rounded-xl font-bold hover:bg-[#7a4528] transition-all shadow-sm"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--color-brand)] text-white rounded-xl font-bold hover:bg-[var(--color-brand-hover)] transition-all shadow-sm"
                     >
                       + Add Study Material
                     </Link>
@@ -125,7 +125,7 @@ const Page = async ({
             <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
               <div className="flex-1 text-left">
                 <div 
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#f3e4c7]/80 backdrop-blur-sm text-[#663820] text-xs font-bold uppercase tracking-wider mb-8 border border-[#663820]/10 animate-fade-in-up" 
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[var(--color-brand-soft)]/80 backdrop-blur-sm text-[var(--color-brand)] text-xs font-bold uppercase tracking-wider mb-8 border border-[var(--color-brand)]/10 animate-fade-in-up" 
                 >
                   <Zap size={14} fill="currentColor" /> Powered by Groq & Llama 3.3
                 </div>
@@ -135,7 +135,7 @@ const Page = async ({
                   style={{ animationDelay: '100ms' }}
                 >
                   Sync your mind with <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#663820] to-[#a66a4b]">every page.</span>
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-brand)] to-[#a66a4b]">every page.</span>
                 </h1>
                 
                 <p 

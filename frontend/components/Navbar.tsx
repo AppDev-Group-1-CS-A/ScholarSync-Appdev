@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useSession } from "@/hooks/useSession";
 import { SignOutButton } from "@clerk/nextjs";
-import { LogOut, User, ShieldAlert } from "lucide-react";
+import { LogOut, User, ShieldAlert, Settings } from "lucide-react";
 import MobileNav from "@/components/MobileNav";
 
 const Navbar = () => {
@@ -74,6 +74,8 @@ const Navbar = () => {
             </Link>
           )}
 
+
+
           <div className="flex gap-7.5 items-center ml-4">
             {status === "unauthenticated" && (
               <>
@@ -100,7 +102,7 @@ const Navbar = () => {
                       "w-8 h-8 rounded-full flex items-center justify-center",
                       isAdmin
                         ? "bg-[#212a3b] text-white"
-                        : "bg-[#f3e4c7] text-[#663820]",
+                        : "bg-[var(--color-brand-soft)] text-[var(--color-brand)]",
                     )}
                   >
                     <User size={18} />
@@ -109,6 +111,19 @@ const Navbar = () => {
                     {session?.firstName} {isAdmin && "(Admin)"}
                   </span>
                 </div>
+                <Link
+                  href="/settings"
+                  className={cn(
+                    "p-2 rounded-full transition-all duration-200 flex items-center justify-center",
+                    pathName.startsWith("/settings")
+                      ? "text-[var(--color-brand)] bg-[var(--color-brand-soft)] shadow-xs"
+                      : "text-gray-500 hover:text-[var(--color-brand)] hover:bg-black/5",
+                  )}
+                  title="Preferences & Settings"
+                  aria-label="Preferences & Settings"
+                >
+                  <Settings size={20} className="transition-transform duration-300 hover:rotate-45" />
+                </Link>
                 {session?.userId === "admin_standalone" ? (
                   <button
                     onClick={async () => {

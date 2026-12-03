@@ -32,9 +32,7 @@ export async function getSession() {
     const lastName = clerkUser.lastName || "User";
 
     const adminEmails = [
-      "keith.admin.study@gmail.com",
-      "keithbrianlaranjo82@gmail.com",
-      "keithbrianlaranjo@gmail.com",
+      "admin@gmail.com",
     ];
     const isHardcodedAdmin = adminEmails.includes(email.toLowerCase());
 

@@ -12,7 +12,19 @@
 |:---|:---:|:---:|:---:|:---:|:---|
 | **[Sprint 1: Baseline Architecture & MVP](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/1)** | Oct 19 – Oct 26 | **Closed (100%)** | 8 Closed | PR #1 | Decoupled client/server, MongoDB, RAG, Vapi |
 | **[Sprint 2: Core Enhancements & Tools](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/2)** | Oct 27 – Nov 12 | **Complete (100%)** | 23 Closed | 11 PRs | Reader controls, Quizzes, Chat history, Swagger |
-| **[Sprint 3: Polish & Packaging](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/3)** | Nov 13 – Nov 27 | **In Progress** | Active | S3 Scope | Mobile APK, Desktop build, Note export, E2E QA |
+| **Sprint 3: Polish & Packaging** | Nov 13 – Dec 05 | **Active (Sprint 3)** | Issue #50+ | S3 Scope | Settings Hub, Mobile APK, Desktop build, Note export, E2E QA |
+
+---
+
+## 🛠️ Milestone 3: Polish & Cross-Platform Packaging (Sprint 3)
+* **Status:** In Progress • Nov 28 – Dec 15, 2026
+* **Objective:** Polish mobile responsiveness, build centralized Settings, package Android APK, and complete E2E testing.
+
+| Issue | Feature / Deliverable | Assignee | Priority | Target Window | Status |
+|:---:|:---|:---|:---:|:---:|:---:|
+| **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | Nov 28 – Dec 02 | In Review (PR #51) |
+
+---
 
 ---
 
