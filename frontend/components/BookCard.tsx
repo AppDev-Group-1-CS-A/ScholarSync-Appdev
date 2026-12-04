@@ -84,10 +84,13 @@ const BookCard = ({ id, title, author, coverURL, slug, isSample = false }: BookC
                 setIsMenuOpen(!isMenuOpen);
               }}
               disabled={isDeleting}
-              className={`p-2 bg-white/90 text-[#212a3b] rounded-full transition-all shadow-md backdrop-blur-sm border border-black/5 hover:bg-white ${
-                isMenuOpen ? "opacity-100 scale-100" : "opacity-0 group-hover:opacity-100 scale-90 hover:scale-100"
+              className={`min-h-11 min-w-11 flex items-center justify-center p-2.5 bg-white/95 text-[#212a3b] rounded-full transition-all shadow-md backdrop-blur-sm border border-black/5 hover:bg-white ${
+                isMenuOpen
+                  ? "opacity-100 scale-100"
+                  : "opacity-100 md:opacity-0 md:group-hover:opacity-100 md:scale-90 md:hover:scale-100"
               }`}
               title="More options"
+              aria-label={`More options for ${title}`}
             >
               <MoreVertical size={16} />
             </button>
@@ -107,7 +110,7 @@ const BookCard = ({ id, title, author, coverURL, slug, isSample = false }: BookC
                     setIsMenuOpen(false);
                     setShowConfirm(true);
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium text-left"
+                  className="w-full min-h-11 flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium text-left"
                 >
                   <Trash2 size={16} />
                   Delete Material

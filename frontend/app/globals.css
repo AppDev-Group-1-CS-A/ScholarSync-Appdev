@@ -221,8 +221,23 @@ html[data-accent-theme="amber"] {
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden max-w-full;
+  }
+  @media (max-width: 767px) {
+    button:not([data-compact-touch]),
+    [role="button"]:not([data-compact-touch]) {
+      min-height: 44px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="search"],
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
 }
 
@@ -274,7 +289,7 @@ html[data-accent-theme="amber"] {
     @apply fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm;
   }
   .loading-shadow-wrapper {
-    @apply rounded-xl p-10 w-fit md:min-w-md;
+    @apply rounded-xl p-6 sm:p-10 w-fit max-w-[calc(100vw-2rem)] md:min-w-md mx-4;
   }
   .loading-shadow {
     @apply rounded-xl flex flex-col items-center space-y-6;
@@ -439,7 +454,7 @@ html[data-accent-theme="amber"] {
      VAPI CONTROLS COMPONENT
      =========================================== */
   .vapi-header-card {
-    @apply flex items-center gap-6 bg-[#f3e4c7] rounded-[14px] p-6 relative overflow-hidden;
+    @apply flex items-center gap-4 sm:gap-6 bg-[#f3e4c7] rounded-[14px] p-4 sm:p-6 relative overflow-hidden;
   }
   .vapi-compact-header {
     @apply flex items-center gap-2 bg-[#f3e4c7] rounded-[14px] p-3 mb-3;
@@ -518,10 +533,10 @@ html[data-accent-theme="amber"] {
     font-family: "IBM Plex Serif", serif;
   }
   .vapi-stat-box {
-    @apply bg-white rounded-[10px] px-2.5 py-5 min-w-[225px] text-center;
+    @apply bg-white rounded-[10px] px-2.5 py-5 w-full sm:w-auto sm:min-w-[225px] text-center;
   }
   .vapi-stat-box-sm {
-    @apply bg-white rounded-[10px] px-2.5 py-5 min-w-[225px] text-center;
+    @apply bg-white rounded-[10px] px-2.5 py-5 w-full sm:w-auto sm:min-w-[225px] text-center;
   }
   .vapi-stat-label {
     @apply text-lg font-medium text-[#212a3b] mb-3;
@@ -604,7 +619,7 @@ html[data-accent-theme="amber"] {
     @apply flex-1 py-2 px-4 outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)];
   }
   .library-books-grid {
-    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 md:gap-x-10 gap-y-7 md:gap-y-9;
+    @apply grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-3 md:gap-x-10 gap-y-6 md:gap-y-9;
   }
   .library-empty-card {
     @apply bg-[var(--bg-secondary)] rounded-[14px] p-12 max-w-md mx-auto;

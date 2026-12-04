@@ -46,9 +46,9 @@ const Page = async ({
           <HeroSection />
           <main className="wrapper pb-20">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-10 border-b border-black/5 pb-6 gap-4">
-              <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-bold text-[#212a3b] flex items-center gap-3">
-                  <Layers size={24} className="text-[var(--color-brand)]" />
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#212a3b] flex items-center gap-2.5 sm:gap-3">
+                  <Layers size={24} className="text-[var(--color-brand)] shrink-0" />
                   Library Overview
                 </h2>
                 <span className="text-xs font-semibold bg-[var(--color-brand)]/10 text-[var(--color-brand)] px-2.5 py-1 rounded-full">
@@ -121,25 +121,25 @@ const Page = async ({
           </div>
 
           {/* Main Hero - Split Layout */}
-          <section className="wrapper pt-16 pb-24 md:pt-24 md:pb-40 relative z-10">
-            <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
-              <div className="flex-1 text-left">
+          <section className="wrapper pt-10 pb-16 sm:pt-16 sm:pb-24 md:pt-24 md:pb-40 relative z-10">
+            <div className="flex flex-col lg:flex-row items-center gap-10 sm:gap-16 lg:gap-24">
+              <div className="flex-1 w-full text-left">
                 <div 
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[var(--color-brand-soft)]/80 backdrop-blur-sm text-[var(--color-brand)] text-xs font-bold uppercase tracking-wider mb-8 border border-[var(--color-brand)]/10 animate-fade-in-up" 
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[var(--color-brand-soft)]/80 backdrop-blur-sm text-[var(--color-brand)] text-xs font-bold uppercase tracking-wider mb-6 sm:mb-8 border border-[var(--color-brand)]/10 animate-fade-in-up" 
                 >
                   <Zap size={14} fill="currentColor" /> Powered by Groq & Llama 3.3
                 </div>
                 
                 <h1 
-                  className="text-5xl md:text-7xl font-bold text-[#212a3b] mb-8 leading-[1.05] tracking-tight font-serif animate-fade-in-up"
+                  className="text-4xl sm:text-5xl md:text-7xl font-bold text-[#212a3b] mb-6 sm:mb-8 leading-[1.08] tracking-tight font-serif animate-fade-in-up"
                   style={{ animationDelay: '100ms' }}
                 >
-                  Sync your mind with <br />
+                  Sync your mind with <br className="hidden sm:inline" />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-brand)] to-[#a66a4b]">every page.</span>
                 </h1>
                 
                 <p 
-                  className="text-xl text-[#3d485e] mb-12 max-w-xl leading-relaxed animate-fade-in-up"
+                  className="text-base sm:text-xl text-[#3d485e] mb-8 sm:mb-12 max-w-xl leading-relaxed animate-fade-in-up"
                   style={{ animationDelay: '200ms' }}
                 >
                   ScholarSync is the advanced AI workspace that transforms static books into 
@@ -147,16 +147,16 @@ const Page = async ({
                 </p>
 
                 <div 
-                  className="flex flex-col sm:flex-row gap-4 animate-fade-in-up"
+                  className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-fade-in-up"
                   style={{ animationDelay: '300ms' }}
                 >
-                  <Link href="/sign-up">
-                    <button className="w-full sm:w-auto px-10 py-5 bg-[#212a3b] text-white rounded-2xl font-bold text-lg hover:bg-[#3d485e] hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#212a3b]/20 flex items-center justify-center gap-3">
+                  <Link href="/sign-up" className="w-full sm:w-auto">
+                    <button className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-[#212a3b] text-white rounded-2xl font-bold text-base sm:text-lg hover:bg-[#3d485e] hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#212a3b]/20 flex items-center justify-center gap-3">
                       Start Learning Free <ArrowRight size={20} />
                     </button>
                   </Link>
-                  <Link href="/sign-in">
-                    <button className="w-full sm:w-auto px-10 py-5 bg-white/70 backdrop-blur-md text-[#212a3b] border border-white/40 shadow-soft-sm rounded-2xl font-bold text-lg hover:bg-white hover:shadow-soft transition-all">
+                  <Link href="/sign-in" className="w-full sm:w-auto">
+                    <button className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-white/70 backdrop-blur-md text-[#212a3b] border border-white/40 shadow-soft-sm rounded-2xl font-bold text-base sm:text-lg hover:bg-white hover:shadow-soft transition-all">
                       Sign In
                     </button>
                   </Link>
@@ -164,19 +164,19 @@ const Page = async ({
               </div>
 
               <div 
-                className="flex-1 relative animate-fade-in-up"
+                className="flex-1 w-full relative animate-fade-in-up"
                 style={{ animationDelay: '400ms' }}
               >
                 {/* Mockup decoration */}
                 <div className="absolute -top-20 -right-20 w-96 h-96 bg-[#f3e4c7]/50 blur-[120px] rounded-full -z-10" />
-                <div className="glass-card rounded-[2.5rem] p-4 relative animate-float">
-                  <div className="bg-[#fdfcf6]/90 backdrop-blur-md rounded-[1.5rem] h-[400px] w-full overflow-hidden flex flex-col border border-white/50">
-                    <div className="h-12 bg-white/60 backdrop-blur-sm border-b border-black/5 flex items-center px-6 gap-2">
+                <div className="glass-card rounded-3xl sm:rounded-[2.5rem] p-3 sm:p-4 relative animate-float">
+                  <div className="bg-[#fdfcf6]/90 backdrop-blur-md rounded-2xl sm:rounded-[1.5rem] h-[320px] sm:h-[400px] w-full overflow-hidden flex flex-col border border-white/50">
+                    <div className="h-10 sm:h-12 bg-white/60 backdrop-blur-sm border-b border-black/5 flex items-center px-4 sm:px-6 gap-2">
                       <div className="w-3 h-3 rounded-full bg-red-400" />
                       <div className="w-3 h-3 rounded-full bg-yellow-400" />
                       <div className="w-3 h-3 rounded-full bg-green-400" />
                     </div>
-                    <div className="p-8 space-y-6">
+                    <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
                       <div className="flex gap-4">
                         <div className="w-10 h-10 rounded-full bg-[#663820] flex-shrink-0 shadow-sm" />
                         <div className="space-y-2 flex-1">
@@ -205,36 +205,36 @@ const Page = async ({
           </section>
 
           {/* Bento Grid Features */}
-          <section className="relative py-32 z-10">
+          <section className="relative py-16 md:py-32 z-10">
             <div className="absolute inset-0 bg-white/30 backdrop-blur-[2px] -z-10" />
             <div className="wrapper">
-              <div className="text-center mb-20 animate-fade-in-up">
-                <h2 className="text-4xl md:text-5xl font-bold text-[#212a3b] mb-6 font-serif">Designed for deep learning.</h2>
-                <p className="text-lg text-[#3d485e]">Everything you need to master your curriculum, accelerated by AI.</p>
+              <div className="text-center mb-12 md:mb-20 animate-fade-in-up">
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#212a3b] mb-4 sm:mb-6 font-serif">Designed for deep learning.</h2>
+                <p className="text-base sm:text-lg text-[#3d485e]">Everything you need to master your curriculum, accelerated by AI.</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[240px]">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 auto-rows-auto md:auto-rows-[240px]">
                 {/* Feature 1: Main */}
-                <div className="md:col-span-8 md:row-span-2 glass-card rounded-[2.5rem] p-12 flex flex-col justify-between group overflow-hidden relative transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default">
+                <div className="md:col-span-8 md:row-span-2 glass-card rounded-3xl md:rounded-[2.5rem] p-7 sm:p-10 md:p-12 flex flex-col justify-between group overflow-hidden relative transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default">
                   <div className="relative z-10">
-                    <div className="w-14 h-14 bg-[#f3e4c7]/80 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-8 text-[#663820] shadow-sm">
+                    <div className="w-14 h-14 bg-[#f3e4c7]/80 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 sm:mb-8 text-[#663820] shadow-sm">
                       <BrainCircuit size={32} />
                     </div>
-                    <h3 className="text-3xl font-bold text-[#212a3b] mb-4 font-serif">Neural Context Engine</h3>
-                    <p className="text-lg text-[#3d485e] max-w-md">
+                    <h3 className="text-2xl sm:text-3xl font-bold text-[#212a3b] mb-3 sm:mb-4 font-serif">Neural Context Engine</h3>
+                    <p className="text-base sm:text-lg text-[#3d485e] max-w-md">
                       We don't just search text. Our engine understands the semantic relationships 
                       between concepts across your entire library.
                     </p>
                   </div>
-                  <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
+                  <div className="hidden sm:block absolute top-0 right-0 w-1/2 h-full opacity-10 group-hover:opacity-20 group-hover:scale-110 transition-all duration-500">
                     <Globe size={400} className="translate-x-1/4 -translate-y-1/4" />
                   </div>
                   <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-[#f3e4c7] rounded-full blur-[80px] opacity-50 group-hover:opacity-80 transition-opacity duration-500" />
                 </div>
 
                 {/* Feature 2: Voice */}
-                <div className="md:col-span-4 md:row-span-1 bg-gradient-to-br from-[#212a3b] to-[#2d3a52] shadow-soft-lg rounded-[2.5rem] p-8 text-white relative overflow-hidden group transition-all duration-300 hover:scale-[1.02] cursor-default border border-[#3d485e]/50">
-                  <div className="relative z-10">
+                <div className="md:col-span-4 md:row-span-1 bg-gradient-to-br from-[#212a3b] to-[#2d3a52] shadow-soft-lg rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 text-white relative overflow-hidden group transition-all duration-300 hover:scale-[1.02] cursor-default border border-[#3d485e]/50 min-h-[180px]">
+                  <div className="relative z-10 pr-10">
                     <Mic className="mb-4 text-[#f3e4c7]" />
                     <h3 className="text-xl font-bold mb-2">Hands-Free Tutoring</h3>
                     <p className="text-sm text-gray-300">Natural voice conversations with your material.</p>
@@ -247,7 +247,7 @@ const Page = async ({
                 </div>
 
                 {/* Feature 3: Citations */}
-                <div className="md:col-span-4 md:row-span-1 glass-card rounded-[2.5rem] p-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default relative overflow-hidden group">
+                <div className="md:col-span-4 md:row-span-1 glass-card rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default relative overflow-hidden group">
                   <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#f3e4c7]/40 rounded-full blur-[40px] group-hover:bg-[#f3e4c7]/60 transition-colors" />
                   <BookOpen className="mb-4 text-[#663820] relative z-10" />
                   <h3 className="text-xl font-bold text-[#212a3b] mb-2 relative z-10">Verified Citations</h3>
@@ -255,7 +255,7 @@ const Page = async ({
                 </div>
 
                 {/* Feature 4: Privacy */}
-                <div className="md:col-span-4 md:row-span-1 bg-gradient-to-br from-[#663820] to-[#804b2e] shadow-soft-lg rounded-[2.5rem] p-8 text-white relative overflow-hidden group transition-all duration-300 hover:scale-[1.02] cursor-default border border-[#a66a4b]/30">
+                <div className="md:col-span-4 md:row-span-1 bg-gradient-to-br from-[#663820] to-[#804b2e] shadow-soft-lg rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 text-white relative overflow-hidden group transition-all duration-300 hover:scale-[1.02] cursor-default border border-[#a66a4b]/30">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-[30px]" />
                   <ShieldCheck className="mb-4 text-[#f3e4c7] relative z-10" />
                   <h3 className="text-xl font-bold mb-2 relative z-10">Private Knowledge</h3>
@@ -263,9 +263,9 @@ const Page = async ({
                 </div>
 
                 {/* Feature 5: Multi-Format */}
-                <div className="md:col-span-8 md:row-span-1 glass-card rounded-[2.5rem] p-8 flex items-center gap-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default">
-                  <div className="w-20 h-20 bg-white/80 backdrop-blur-sm rounded-2xl flex-shrink-0 flex items-center justify-center text-[#212a3b] shadow-sm border border-white/50">
-                    <Layers size={40} />
+                <div className="md:col-span-8 md:row-span-1 glass-card rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-soft-lg cursor-default">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/80 backdrop-blur-sm rounded-2xl flex-shrink-0 flex items-center justify-center text-[#212a3b] shadow-sm border border-white/50">
+                    <Layers size={36} />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-[#212a3b] mb-2 font-serif">Unified Workspace</h3>
@@ -277,18 +277,18 @@ const Page = async ({
           </section>
 
           {/* Live Showcase - Grid */}
-          <section className="wrapper py-32">
-            <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
+          <section className="wrapper py-16 md:py-32">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-4 md:gap-6">
               <div className="max-w-2xl">
-                <h2 className="text-4xl md:text-5xl font-bold text-[#212a3b] mb-6 font-serif">Test the potential.</h2>
-                <p className="text-lg text-[#3d485e]">Instant AI interaction with these pre-indexed classic materials.</p>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#212a3b] mb-4 md:mb-6 font-serif">Test the potential.</h2>
+                <p className="text-base sm:text-lg text-[#3d485e]">Instant AI interaction with these pre-indexed classic materials.</p>
               </div>
-              <Link href="/sign-up" className="text-[#663820] font-bold hover:underline flex items-center gap-2 mb-2">
+              <Link href="/sign-up" className="text-[#663820] font-bold hover:underline flex items-center gap-2 mb-2 min-h-11">
                 Join 1,000+ students <ArrowRight size={18} />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-8">
               {sampleBooks.slice(0, 5).map((book) => (
                 <div key={book._id} className="hover:scale-105 transition-transform duration-300">
                   <BookCard
@@ -305,21 +305,21 @@ const Page = async ({
           </section>
 
           {/* Modern CTA */}
-          <section className="wrapper pb-32">
-            <div className="bg-[#212a3b] rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden shadow-2xl">
+          <section className="wrapper pb-16 md:pb-32">
+            <div className="bg-[#212a3b] rounded-3xl md:rounded-[3rem] p-8 sm:p-12 md:p-24 text-center relative overflow-hidden shadow-2xl">
               <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#663820]/10 blur-[150px] rounded-full" />
               <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#663820]/10 blur-[150px] rounded-full" />
               
               <div className="relative z-10 max-w-3xl mx-auto">
-                <h2 className="text-4xl md:text-7xl font-bold text-white mb-10 tracking-tight leading-tight font-serif">
+                <h2 className="text-3xl sm:text-4xl md:text-7xl font-bold text-white mb-6 sm:mb-10 tracking-tight leading-tight font-serif">
                   Master your material <br />
                   <span className="text-[#f3e4c7]">in record time.</span>
                 </h2>
-                <p className="text-xl text-gray-400 mb-12">
+                <p className="text-base sm:text-xl text-gray-400 mb-8 sm:mb-12">
                   Stop struggling with static pages. Start syncing with your material today.
                 </p>
-                <Link href="/sign-up">
-                  <button className="px-12 py-6 bg-[#663820] text-white rounded-2xl font-bold text-xl hover:bg-[#7a4528] transition-all shadow-lg hover:scale-105 active:scale-95">
+                <Link href="/sign-up" className="inline-block w-full sm:w-auto">
+                  <button className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-6 bg-[#663820] text-white rounded-2xl font-bold text-lg sm:text-xl hover:bg-[#7a4528] transition-all shadow-lg hover:scale-105 active:scale-95">
                     Get Started Now
                   </button>
                 </Link>

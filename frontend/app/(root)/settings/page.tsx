@@ -540,7 +540,7 @@ export default function SettingsPage() {
                   <label className="block text-sm font-semibold text-[#212a3b] mb-3">
                     Default Color Theme
                   </label>
-                  <div className="grid grid-cols-3 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <button
                       type="button"
                       onClick={() => setReading({ ...reading, defaultTheme: "light" })}

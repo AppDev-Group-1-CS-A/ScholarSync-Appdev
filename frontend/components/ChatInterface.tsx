@@ -693,7 +693,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
   return (
     <div
       data-theme={theme}
-      className={`flex h-screen w-screen overflow-hidden transition-colors duration-300 ${currentStyles.container}`}
+      className={`flex h-full min-h-0 w-full min-w-0 overflow-hidden transition-colors duration-300 ${currentStyles.container}`}
     >
       {/* Mobile Backdrop Overlay when sidebar is open */}
       {isSidebarOpen && (
@@ -709,7 +709,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           currentStyles.sidebar
         } ${
           isSidebarOpen
-            ? "w-[320px] sm:w-[380px] translate-x-0"
+            ? "w-[85vw] max-w-[340px] sm:w-[380px] translate-x-0"
             : "w-0 -translate-x-full lg:translate-x-0 lg:w-0 overflow-hidden border-none"
         }`}
       >
@@ -719,7 +719,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
         >
           <Link
             href="/"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors group"
+            className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors group min-h-11 sm:min-h-0"
             title="Back to Library"
           >
             <ChevronLeft
@@ -732,7 +732,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           <button
             type="button"
             onClick={() => setIsSidebarOpen(false)}
-            className="p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 opacity-70 hover:opacity-100 transition-all"
+            className="min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center p-2 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 opacity-70 hover:opacity-100 transition-all"
             title="Collapse sidebar"
           >
             <PanelLeftClose size={18} />
@@ -822,8 +822,9 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                   {/* Delete Conversation Button */}
                   <button
                     type="button"
+                    data-compact-touch
                     onClick={(e) => handleDeleteSession(e, session.id)}
-                    className="absolute right-2 top-2.5 p-1 rounded-md opacity-0 group-hover:opacity-100 hover:bg-black/10 dark:hover:bg-white/10 hover:text-red-500 transition-all"
+                    className="absolute right-2 top-2 p-2 rounded-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-black/10 dark:hover:bg-white/10 hover:text-red-500 transition-all"
                     title="Delete conversation"
                   >
                     <Trash2 size={13} />
@@ -859,15 +860,15 @@ const ChatInterface = ({ book }: { book: IBook }) => {
       <main className="flex-1 flex flex-col h-full overflow-hidden relative min-w-0">
         {/* Top Header */}
         <header
-          className={`px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between border-b shrink-0 transition-colors duration-300 gap-3 ${currentStyles.header}`}
+          className={`px-2.5 sm:px-6 py-2.5 sm:py-3 flex flex-wrap md:flex-nowrap items-center justify-between border-b shrink-0 transition-colors duration-300 gap-2 sm:gap-3 ${currentStyles.header}`}
         >
           {/* Left: Sidebar Toggle + Book Identity */}
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 md:flex-initial">
             {!isSidebarOpen && (
               <button
                 type="button"
                 onClick={() => setIsSidebarOpen(true)}
-                className="p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
+                className="min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
                 title="Open sidebar"
               >
                 <PanelLeftOpen size={19} />
@@ -887,9 +888,9 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                 <h1 className="text-xs sm:text-sm font-bold line-clamp-1">
                   {book.title}
                 </h1>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5 sm:gap-2">
                   <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#663820] dark:text-[#f5a97f] shrink-0">
-                    <Sparkles size={10} /> AI Learning Partner
+                    <Sparkles size={10} /> <span className="hidden xs:inline sm:inline">AI</span> Partner
                   </span>
                   <span className="h-1 w-1 bg-black/20 dark:bg-white/20 rounded-full shrink-0" />
                   <span
@@ -907,11 +908,11 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           </div>
 
           {/* Center: Top-Level Workspace Switcher (Approach 1) */}
-          <div className="flex items-center p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-xs shrink-0">
+          <div className="order-3 md:order-none w-full md:w-auto flex items-center justify-center p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-xs shrink-0 gap-1">
             <button
               type="button"
               onClick={() => setActiveWorkspace("chat")}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all font-semibold ${
+              className={`flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg transition-all font-semibold ${
                 activeWorkspace === "chat"
                   ? currentStyles.workspaceActive
                   : currentStyles.workspaceInactive
@@ -931,7 +932,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                 }
                 setActiveWorkspace("study");
               }}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all font-semibold ${
+              className={`flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg transition-all font-semibold ${
                 activeWorkspace === "study"
                   ? currentStyles.workspaceActive
                   : currentStyles.workspaceInactive
@@ -951,7 +952,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
             <button
               type="button"
               onClick={() => setActiveWorkspace("guide")}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg transition-all font-semibold ${
+              className={`flex-1 md:flex-initial flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-2 sm:py-1.5 rounded-lg transition-all font-semibold ${
                 activeWorkspace === "guide"
                   ? currentStyles.workspaceActive
                   : currentStyles.workspaceInactive
@@ -977,7 +978,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
             {/* Voice Mode Toggle */}
             <button
               onClick={toggleVoiceMode}
-              className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+              className={`min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
                 isVoiceMode
                   ? "bg-[var(--color-brand)] text-white shadow-sm"
                   : theme === "dark"
@@ -988,7 +989,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
               }`}
               title={isVoiceMode ? "Disable Voice" : "Enable Voice"}
             >
-              {isVoiceMode ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              {isVoiceMode ? <Volume2 size={16} /> : <VolumeX size={16} />}
               <span className="hidden sm:inline">
                 {isVoiceMode ? "Voice On" : "Voice Off"}
               </span>
@@ -998,7 +999,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="p-1.5 sm:p-2 rounded-full transition-all opacity-70 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10"
+              className="hidden sm:flex p-2 rounded-full transition-all opacity-70 hover:opacity-100 hover:bg-black/5 dark:hover:bg-white/10"
               title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
             >
               {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -1014,9 +1015,9 @@ const ChatInterface = ({ book }: { book: IBook }) => {
           />
         </div>
 
-        {/* ================= WORKSPACE VIEW 1: AI CHAT ================= */}
-        {activeWorkspace === "chat" && (
-          <>
+        {/* ================= WORKSPACE VIEW 1: AI CHAT (and Mobile background for Guide sheet) ================= */}
+        {(activeWorkspace === "chat" || activeWorkspace === "guide") && (
+          <div className={`flex-1 min-h-0 flex flex-col ${activeWorkspace === "guide" ? "md:hidden" : ""}`}>
             {/* Chat Message Scroll Area (Centered Claude Stream) */}
             <div
               onScroll={handleScroll}
@@ -1221,9 +1222,11 @@ const ChatInterface = ({ book }: { book: IBook }) => {
 
         {/* Floating / Docked Input Bar (Claude Style) */}
         <div
-          className={`p-3 sm:p-5 border-t transition-colors duration-300 shrink-0 ${currentStyles.footer}`}
+          className={`p-3 sm:p-5 border-t transition-colors duration-300 shrink-0 ${
+            isVoiceMode && activeWorkspace === "chat" ? "pr-16 md:pr-5" : ""
+          } ${currentStyles.footer}`}
         >
-          <div className="max-w-3xl mx-auto flex gap-2 sm:gap-3">
+          <div className="max-w-3xl mx-auto flex gap-2 sm:gap-3 items-center">
             <div className="relative flex-1 group">
               <div className="absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50 group-focus-within:opacity-100 transition-opacity">
                 <Search size={18} />
@@ -1238,7 +1241,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                     ? "Type a message to chat..."
                     : "Ask a question about this material..."
                 }
-                className={`w-full pl-10 pr-12 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-xs sm:text-sm focus:outline-none transition-all shadow-inner ${currentStyles.inputField}`}
+                className={`w-full pl-10 pr-14 sm:pr-12 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-base sm:text-sm focus:outline-none transition-all shadow-inner ${currentStyles.inputField}`}
                 disabled={
                   isLoading ||
                   isHistoryLoading ||
@@ -1257,7 +1260,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
                   (isVoiceMode &&
                     (status === "connecting" || status === "starting"))
                 }
-                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 sm:h-9 sm:w-9 bg-[var(--color-brand)] text-white rounded-lg sm:rounded-xl hover:bg-[var(--color-brand-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
+                className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 sm:h-9 sm:w-9 bg-[var(--color-brand)] text-white rounded-lg sm:rounded-xl hover:bg-[var(--color-brand-hover)] disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center shadow-md"
               >
                 {isLoading ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -1267,16 +1270,16 @@ const ChatInterface = ({ book }: { book: IBook }) => {
               </button>
             </div>
 
-            {/* Real-time Voice Button */}
+            {/* Real-time Voice Button (thumb bottom-right on mobile chat) */}
             {isVoiceMode && (
-              <div className="relative">
+              <div className={`${activeWorkspace === "chat" ? "fixed bottom-4 right-4 z-30 md:static" : "relative"}`}>
                 {isActive && (
                   <div className="absolute inset-0 bg-red-500 rounded-xl sm:rounded-2xl animate-ping opacity-20" />
                 )}
                 <button
                   onClick={isActive ? stopVapi : () => startVapi()}
                   disabled={status === "connecting"}
-                  className={`h-10 w-10 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all shadow-md z-10 relative ${
+                  className={`min-h-11 min-w-11 h-11 w-11 sm:h-12 sm:w-12 rounded-xl sm:rounded-2xl flex items-center justify-center transition-all shadow-md z-10 relative ${
                     isActive
                       ? "bg-red-500 text-white"
                       : "bg-[#212a3b] text-white hover:bg-[#3d485e]"
@@ -1318,7 +1321,7 @@ const ChatInterface = ({ book }: { book: IBook }) => {
             )}
           </div>
 
-          <div className="max-w-3xl mx-auto mt-2 flex items-center justify-center gap-3 text-[10px] text-gray-400 font-medium">
+          <div className="max-w-3xl mx-auto mt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[10px] text-gray-400 font-medium">
             <span className="flex items-center gap-1">
               <BookOpen size={10} /> Context-Aware RAG
             </span>
@@ -1327,11 +1330,11 @@ const ChatInterface = ({ book }: { book: IBook }) => {
               <Sparkles size={10} />{" "}
               {isVoiceMode ? "Vapi AI Assistant" : "Powered by Llama 3.3"}
             </span>
-            <span className="h-1 w-1 bg-gray-300 rounded-full" />
-            <span>Educational Assistant</span>
+            <span className="hidden sm:inline-block h-1 w-1 bg-gray-300 rounded-full" />
+            <span className="hidden sm:inline">Educational Assistant</span>
           </div>
         </div>
-      </>
+      </div>
     )}
 
     {/* ================= WORKSPACE VIEW 2: ACTIVE RECALL STUDIO (FLASHCARDS & QUIZ) ================= */}
@@ -1418,15 +1421,16 @@ const ChatInterface = ({ book }: { book: IBook }) => {
       )
     )}
 
-    {/* ================= WORKSPACE VIEW 3: FULL-CANVAS STUDY GUIDE ================= */}
+    {/* ================= WORKSPACE VIEW 3: FULL-CANVAS STUDY GUIDE (Mobile Bottom Sheet) ================= */}
     {activeWorkspace === "guide" && (
       <div
-        className={`flex-1 overflow-hidden flex flex-col ${currentStyles.messagesBg}`}
+        className={`contents md:flex md:flex-1 md:min-h-0 md:overflow-hidden md:flex-col ${currentStyles.messagesBg}`}
       >
         <ReaderStudyPane
           book={book}
           theme={theme}
           fontSize={fontSize}
+          onCloseMobile={() => setActiveWorkspace("chat")}
           onQuoteToChat={(quote) => {
             setInput((prev) =>
               prev ? `${prev}\n\n> ${quote}\n` : `> ${quote}\n`,

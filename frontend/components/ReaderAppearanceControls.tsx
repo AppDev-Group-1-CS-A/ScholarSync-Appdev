@@ -123,7 +123,7 @@ export default function ReaderAppearanceControls({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
+        className={`min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
           isOpen
             ? "bg-[var(--color-brand)] text-white shadow-sm"
             : theme === "dark"
@@ -145,7 +145,7 @@ export default function ReaderAppearanceControls({
         <div
           role="dialog"
           aria-label="Reader Appearance Settings"
-          className={`absolute right-0 mt-2 w-72 sm:w-80 rounded-2xl shadow-2xl border p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
+          className={`fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-auto sm:mt-2 w-auto sm:w-80 rounded-2xl shadow-2xl border p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
             theme === "dark"
               ? "bg-[#1e2030] border-[#363a4f] text-[#cad3f5]"
               : theme === "sepia"
@@ -221,13 +221,13 @@ export default function ReaderAppearanceControls({
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-3 bg-black/5 dark:bg-white/5 p-2 rounded-xl">
+            <div className="flex items-center justify-between gap-2 bg-black/5 dark:bg-white/5 p-2 rounded-xl">
               {/* Decrease Font Button */}
               <button
                 type="button"
                 onClick={handleDecreaseFont}
                 disabled={fontSize <= MIN_FONT_SIZE}
-                className="flex items-center justify-center w-10 h-9 rounded-lg bg-white dark:bg-[#24273a] border border-black/10 dark:border-white/10 font-serif font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all shadow-xs"
+                className="flex items-center justify-center w-11 h-11 sm:w-10 sm:h-9 rounded-lg bg-white dark:bg-[#24273a] border border-black/10 dark:border-white/10 font-serif font-bold text-xs disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all shadow-xs shrink-0"
                 title="Decrease font size (A-)"
                 aria-label="Decrease font size"
               >
@@ -235,21 +235,27 @@ export default function ReaderAppearanceControls({
               </button>
 
               {/* Step Dots Display */}
-              <div className="flex items-center gap-1.5 flex-1 justify-center">
+              <div className="flex items-center gap-1 flex-1 justify-center">
                 {[14, 16, 18, 20, 22].map((step) => {
                   const isActive = step === fontSize;
                   return (
                     <button
                       key={step}
                       type="button"
+                      data-compact-touch
                       onClick={() => onFontSizeChange(step)}
-                      className={`h-2 rounded-full transition-all ${
-                        isActive
-                          ? "w-6 bg-[var(--color-brand)]"
-                          : "w-2 bg-black/20 dark:bg-white/20 hover:bg-black/40"
-                      }`}
+                      className="h-9 px-1 flex items-center justify-center"
                       title={`${step}px (${Math.round((step / DEFAULT_FONT_SIZE) * 100)}%)`}
-                    />
+                      aria-label={`Set font size to ${step}px`}
+                    >
+                      <span
+                        className={`block h-2 rounded-full transition-all ${
+                          isActive
+                            ? "w-6 bg-[var(--color-brand)]"
+                            : "w-2 bg-black/20 dark:bg-white/20 hover:bg-black/40"
+                        }`}
+                      />
+                    </button>
                   );
                 })}
               </div>
@@ -259,7 +265,7 @@ export default function ReaderAppearanceControls({
                 type="button"
                 onClick={handleIncreaseFont}
                 disabled={fontSize >= MAX_FONT_SIZE}
-                className="flex items-center justify-center w-10 h-9 rounded-lg bg-white dark:bg-[#24273a] border border-black/10 dark:border-white/10 font-serif font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all shadow-xs"
+                className="flex items-center justify-center w-11 h-11 sm:w-10 sm:h-9 rounded-lg bg-white dark:bg-[#24273a] border border-black/10 dark:border-white/10 font-serif font-bold text-base disabled:opacity-40 disabled:cursor-not-allowed hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all shadow-xs shrink-0"
                 title="Increase font size (A+)"
                 aria-label="Increase font size"
               >

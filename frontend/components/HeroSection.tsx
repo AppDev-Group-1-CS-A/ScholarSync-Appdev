@@ -69,14 +69,14 @@ const HeroSection = async () => {
                 <span>Upload Study Material</span>
               </Link>
             ) : (
-              <div className="flex flex-wrap gap-4 mt-6">
-                <Link href="/sign-up">
-                  <button className="library-cta-primary !px-8 !py-3">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mt-6 w-full sm:w-auto">
+                <Link href="/sign-up" className="w-full sm:w-auto">
+                  <button className="library-cta-primary !px-8 !py-3 min-h-11">
                     Get Started (Sign Up)
                   </button>
                 </Link>
-                <Link href="/sign-in">
-                  <button className="px-8 py-3 rounded-full border-2 border-[#663820] text-[#663820] font-bold hover:bg-[#663820]/5 transition-all">
+                <Link href="/sign-in" className="w-full sm:w-auto">
+                  <button className="w-full sm:w-auto min-h-11 px-8 py-3 rounded-full border-2 border-[#663820] text-[#663820] font-bold hover:bg-[#663820]/5 transition-all">
                     Sign In
                   </button>
                 </Link>
@@ -108,7 +108,7 @@ const HeroSection = async () => {
           </div>
 
           {/* Right Part */}
-          <div className="library-steps-card min-w-[280px] shadow-soft-md">
+          <div className="library-steps-card w-full max-w-md lg:w-auto lg:min-w-[280px] shadow-soft-md">
             <ul className="space-y-6">
               <li className="library-step-item">
                 <div className="library-step-number">1</div>

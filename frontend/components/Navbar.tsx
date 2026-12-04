@@ -27,7 +27,7 @@ const Navbar = () => {
           <span className="logo-text">ScholarSync</span>
         </Link>
 
-        <nav className="hidden sm:flex w-fit gap-7.5 items-center">
+        <nav className="hidden md:flex w-fit gap-5 lg:gap-7.5 items-center">
           {/* Regular User Link */}
           {!isAdmin && (
             <Link
@@ -76,7 +76,7 @@ const Navbar = () => {
 
 
 
-          <div className="flex gap-7.5 items-center ml-4">
+          <div className="flex gap-4 lg:gap-7.5 items-center ml-2 lg:ml-4">
             {status === "unauthenticated" && (
               <>
                 <Link
@@ -114,7 +114,7 @@ const Navbar = () => {
                 <Link
                   href="/settings"
                   className={cn(
-                    "p-2 rounded-full transition-all duration-200 flex items-center justify-center",
+                    "min-h-11 min-w-11 p-2 rounded-full transition-all duration-200 flex items-center justify-center",
                     pathName.startsWith("/settings")
                       ? "text-[var(--color-brand)] bg-[var(--color-brand-soft)] shadow-xs"
                       : "text-gray-500 hover:text-[var(--color-brand)] hover:bg-black/5",
@@ -131,7 +131,7 @@ const Navbar = () => {
                       await logoutAdmin();
                       window.location.href = "/admin-login";
                     }}
-                    className="p-2 text-gray-500 hover:text-red-600 transition-colors"
+                    className="min-h-11 min-w-11 p-2 flex items-center justify-center text-gray-500 hover:text-red-600 transition-colors"
                     title="Admin Logout"
                   >
                     <LogOut size={20} />
@@ -139,7 +139,7 @@ const Navbar = () => {
                 ) : (
                   <SignOutButton redirectUrl="/sign-in">
                     <button
-                      className="p-2 text-gray-500 hover:text-red-600 transition-colors"
+                      className="min-h-11 min-w-11 p-2 flex items-center justify-center text-gray-500 hover:text-red-600 transition-colors"
                       title="Logout"
                     >
                       <LogOut size={20} />

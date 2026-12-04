@@ -32,6 +32,7 @@ flowchart LR
 | Issue # | Task Code | Work Package | Assignee | Priority | Roadmap Window | Acceptance Criteria |
 |:---:|:---:|:---|:---|:---:|:---:|:---|
 | **#50** | **[FE-04]** | **User Preferences & App Settings Hub** | Aron / Jerlyn / Sales | `High` | Nov 28 – Dec 02 | Standalone `/settings` view with persistent theme defaults, AI tone selection, and mobile layout. |
+| **#57** | **[MOB-01]** | **Full Mobile Responsive UI** | Vencie Sales / Vincel Esguera | `High` | Dec 03 – Dec 10 | All screens usable on mobile (`< 768px`): bottom sheet study pane, flashcard swipe gestures, `44px` touch targets, and zero horizontal overflow. |
 
 *(Remaining Sprint 3 work packages to be scheduled and assigned by team leadership)*
 
