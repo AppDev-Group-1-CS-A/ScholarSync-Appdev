@@ -135,11 +135,11 @@ const FileUploader = React.forwardRef<HTMLDivElement, FileUploaderProps>(
                 <p className="upload-dropzone-hint">{hint}</p>
               </>
             ) : (
-              <div className="flex items-center justify-between w-full px-6">
-                <div className="flex items-center gap-3">
-                  <Icon className="upload-dropzone-icon" />
-                  <div className="text-left">
-                    <p className="upload-dropzone-text text-sm">{file.name}</p>
+              <div className="flex items-center justify-between w-full px-4 sm:px-6 gap-3">
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <Icon className="upload-dropzone-icon shrink-0" />
+                  <div className="text-left min-w-0 flex-1">
+                    <p className="upload-dropzone-text text-sm truncate text-left">{file.name}</p>
                     <p className="upload-dropzone-hint text-xs">
                       {(file.size / 1024 / 1024).toFixed(2)} MB
                     </p>
@@ -149,7 +149,7 @@ const FileUploader = React.forwardRef<HTMLDivElement, FileUploaderProps>(
                   <button
                     type="button"
                     onClick={handleRemove}
-                    className="upload-dropzone-remove"
+                    className="upload-dropzone-remove min-h-11 min-w-11 shrink-0"
                     aria-label="Remove file"
                   >
                     <X className="w-5 h-5" />

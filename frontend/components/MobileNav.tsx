@@ -44,12 +44,12 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
   }, [isOpen]);
 
   return (
-    <div className="sm:hidden">
+    <div className="md:hidden">
       {/* Hamburger Trigger Button */}
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="p-2 rounded-xl text-[#212a3b] hover:bg-black/5 transition-colors"
+        className="min-h-11 min-w-11 flex items-center justify-center p-2.5 rounded-xl text-[#212a3b] hover:bg-black/5 transition-colors"
         aria-label="Open mobile menu"
         aria-expanded={isOpen}
         aria-controls="mobile-navigation-drawer"
@@ -73,7 +73,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
         role="dialog"
         aria-modal="true"
         aria-labelledby="mobile-navigation-title"
-        className={`fixed top-0 right-0 h-full w-[280px] bg-[#f8f4e9] z-50 shadow-2xl p-6 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-[min(85vw,300px)] bg-[#f8f4e9] z-50 shadow-2xl p-6 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -87,7 +87,7 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
             <button
               type="button"
               onClick={closeMenu}
-              className="p-1.5 rounded-lg hover:bg-black/5 text-[#212a3b]"
+              className="min-h-11 min-w-11 flex items-center justify-center p-2 rounded-lg hover:bg-black/5 text-[#212a3b]"
               aria-label="Close menu"
             >
               <X size={20} />
@@ -155,14 +155,14 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
               <Link
                 href="/sign-in"
                 onClick={closeMenu}
-                className="w-full text-center py-2.5 rounded-xl border border-[#212a3b] font-bold text-sm text-[#212a3b]"
+                className="w-full min-h-11 flex items-center justify-center py-2.5 rounded-xl border border-[#212a3b] font-bold text-sm text-[#212a3b]"
               >
                 Sign In
               </Link>
               <Link
                 href="/sign-up"
                 onClick={closeMenu}
-                className="w-full text-center py-2.5 rounded-xl bg-[#212a3b] font-bold text-sm text-white"
+                className="w-full min-h-11 flex items-center justify-center py-2.5 rounded-xl bg-[#212a3b] font-bold text-sm text-white"
               >
                 Sign Up
               </Link>
@@ -193,16 +193,32 @@ export default function MobileNav({ status, isAdmin, session }: MobileNavProps) 
               </div>
 
               {/* Sign Out Button */}
-              <SignOutButton redirectUrl="/sign-in">
+              {session?.userId === "admin_standalone" ? (
                 <button
                   type="button"
-                  onClick={closeMenu}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-50 text-red-600 font-bold text-sm hover:bg-red-100 transition-colors"
+                  onClick={async () => {
+                    closeMenu();
+                    const { logoutAdmin } = await import("@/lib/actions/admin.actions");
+                    await logoutAdmin();
+                    window.location.href = "/admin-login";
+                  }}
+                  className="w-full min-h-11 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-50 text-red-600 font-bold text-sm hover:bg-red-100 transition-colors"
                 >
                   <LogOut size={16} />
-                  <span>Sign Out</span>
+                  <span>Admin Sign Out</span>
                 </button>
-              </SignOutButton>
+              ) : (
+                <SignOutButton redirectUrl="/sign-in">
+                  <button
+                    type="button"
+                    onClick={closeMenu}
+                    className="w-full min-h-11 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-red-50 text-red-600 font-bold text-sm hover:bg-red-100 transition-colors"
+                  >
+                    <LogOut size={16} />
+                    <span>Sign Out</span>
+                  </button>
+                </SignOutButton>
+              )}
             </div>
           ) : null}
         </div>

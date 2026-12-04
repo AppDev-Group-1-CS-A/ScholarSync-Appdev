@@ -12,19 +12,19 @@ export default async function AdminDashboard() {
   const users = result.success ? result.data : [];
 
   return (
-    <main className="wrapper pt-[120px] pb-20">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
+    <main className="wrapper pt-24 sm:pt-[120px] pb-20">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 sm:mb-12">
         <div>
-          <h1 className="text-4xl font-bold text-[#212a3b] flex items-center gap-3 font-serif">
-            <Shield className="text-[#663820]" size={36} />
+          <h1 className="text-2xl sm:text-4xl font-bold text-[#212a3b] flex items-center gap-3 font-serif">
+            <Shield className="text-[#663820] shrink-0" size={32} />
             Admin Control Center
           </h1>
-          <p className="text-[#3d485e] mt-2">
+          <p className="text-sm sm:text-base text-[#3d485e] mt-2">
             Manage user roles, access, and monitor system usage.
           </p>
         </div>
         
-        <div className="bg-white px-6 py-4 rounded-2xl shadow-soft border border-black/5 flex items-center gap-8">
+        <div className="bg-white px-5 py-4 rounded-2xl shadow-soft border border-black/5 flex items-center justify-around sm:justify-start gap-6 sm:gap-8 w-full md:w-auto">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1">Total Users</p>
             <p className="text-2xl font-bold text-[#212a3b]">{users.length}</p>
@@ -39,22 +39,22 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      <div className="bg-white rounded-[2.5rem] shadow-soft-lg border border-black/5 overflow-hidden">
+      <div className="bg-white rounded-2xl sm:rounded-[2.5rem] shadow-soft-lg border border-black/5 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="bg-[#fdfcf6] border-b border-black/5">
-                <th className="px-8 py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">User / Status</th>
-                <th className="px-8 py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Contact</th>
-                <th className="px-8 py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Usage</th>
-                <th className="px-8 py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Joined</th>
-                <th className="px-8 py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b] text-right">Access Controls</th>
+                <th className="px-4 sm:px-8 py-4 sm:py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">User / Status</th>
+                <th className="px-4 sm:px-8 py-4 sm:py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Contact</th>
+                <th className="px-4 sm:px-8 py-4 sm:py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Usage</th>
+                <th className="px-4 sm:px-8 py-4 sm:py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b]">Joined</th>
+                <th className="px-4 sm:px-8 py-4 sm:py-6 text-xs font-bold uppercase tracking-widest text-[#212a3b] text-right">Access Controls</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-black/5">
               {users.map((user: any) => (
                 <tr key={user._id} className={`transition-colors group ${user.status === 'banned' ? 'bg-red-50/30' : 'hover:bg-gray-50/50'}`}>
-                  <td className="px-8 py-6">
+                  <td className="px-4 sm:px-8 py-4 sm:py-6 whitespace-nowrap">
                     <div className="flex items-center gap-4">
                       <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-bold ${user.role === 'admin' ? 'bg-[#212a3b] text-white' : 'bg-[#f3e4c7] text-[#663820]'}`}>
                         {user.firstName[0]}

@@ -25,7 +25,7 @@ export default async function BookDetailsPage({
   const book = result.data;
 
   return (
-    <main className="fixed inset-0 z-[60] w-screen h-screen flex flex-col overflow-hidden bg-white dark:bg-[#181926]">
+    <main className="fixed inset-0 z-[60] w-full h-dvh flex flex-col overflow-hidden bg-white dark:bg-[#181926]">
       <ChatInterface book={book} />
     </main>
   );

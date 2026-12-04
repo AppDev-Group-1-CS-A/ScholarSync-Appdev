@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { IBook } from "@/types";
 import { ReaderTheme } from "./ReaderAppearanceControls";
 import { getBookSummary, getPracticeQuiz } from "@/lib/actions/chat.actions";
@@ -13,6 +13,9 @@ import {
   ExternalLink,
   CheckCircle2,
   Brain,
+  ChevronDown,
+  ChevronUp,
+  X,
 } from "lucide-react";
 import Image from "next/image";
 import { toast } from "sonner";
@@ -25,6 +28,7 @@ interface ReaderStudyPaneProps {
   onQuoteToChat?: (text: string) => void;
   onAskConcept?: (concept: string) => void;
   onOpenFlashcards?: () => void;
+  onCloseMobile?: () => void;
   practiceQuiz?: PracticeQuiz | null;
   onGenerateQuiz?: () => void;
   isQuizLoading?: boolean;
@@ -36,11 +40,15 @@ export default function ReaderStudyPane({
   fontSize,
   onAskConcept,
   onOpenFlashcards,
+  onCloseMobile,
   practiceQuiz: externalPracticeQuiz,
   onGenerateQuiz,
   isQuizLoading: externalIsQuizLoading,
 }: ReaderStudyPaneProps) {
   const [activeTab, setActiveTab] = useState<"summary" | "info">("summary");
+  const [isMobileExpanded, setIsMobileExpanded] = useState(true);
+  const touchStartY = useRef<number | null>(null);
+  const ignoreSheetClick = useRef(false);
 
   // Summary State
   const [summary, setSummary] = useState<string>("");
@@ -168,13 +176,85 @@ export default function ReaderStudyPane({
   const currentStyles = themeStyles[theme];
 
   return (
-    <div
-      className={`h-full flex flex-col overflow-hidden transition-colors duration-300 ${currentStyles.body}`}
-    >
-      {/* Pane Tabs Header */}
+    <>
+      {/* Mobile Backdrop when bottom sheet is expanded */}
+      {isMobileExpanded && (
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-30 md:hidden"
+          onClick={() => setIsMobileExpanded(false)}
+          aria-hidden="true"
+        />
+      )}
+
       <div
-        className={`px-4 py-2.5 flex items-center justify-between border-b transition-colors duration-300 shrink-0 ${currentStyles.header}`}
+        className={`fixed inset-x-0 bottom-0 z-40 flex flex-col overflow-hidden h-[min(82dvh,640px)] rounded-t-3xl border-t shadow-2xl transition-transform duration-300 ease-out md:relative md:inset-auto md:z-auto md:h-full md:rounded-none md:border-t-0 md:shadow-none md:translate-y-0 ${
+          isMobileExpanded
+            ? "translate-y-0"
+            : "translate-y-[calc(100%-3.5rem)]"
+        } ${currentStyles.body}`}
       >
+        {/* Mobile Bottom Sheet Drag Handle Bar */}
+        <div
+          className={`relative w-full h-14 px-4 flex items-center justify-between border-b shrink-0 md:hidden ${currentStyles.header}`}
+        >
+          <button
+            type="button"
+            aria-expanded={isMobileExpanded}
+            aria-label={isMobileExpanded ? "Collapse Study Guide sheet" : "Expand Study Guide sheet"}
+            onClick={() => {
+              if (ignoreSheetClick.current) {
+                ignoreSheetClick.current = false;
+                return;
+              }
+              setIsMobileExpanded((prev) => !prev);
+            }}
+            onTouchStart={(e) => {
+              touchStartY.current = e.touches[0]?.clientY ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startY = touchStartY.current;
+              const endY = e.changedTouches[0]?.clientY;
+              touchStartY.current = null;
+              if (startY === null || endY === undefined) return;
+              const deltaY = endY - startY;
+              if (Math.abs(deltaY) > 35) {
+                e.preventDefault();
+                ignoreSheetClick.current = true;
+                window.setTimeout(() => {
+                  ignoreSheetClick.current = false;
+                }, 400);
+                setIsMobileExpanded(deltaY < 0);
+              }
+            }}
+            className="flex-1 h-full flex items-center justify-between touch-none text-left pr-2"
+          >
+            <div className="w-10 h-1 bg-gray-400 rounded-full mx-auto mb-2 absolute left-1/2 -translate-x-1/2 top-2" />
+            <span className="mt-2 text-sm font-bold flex items-center gap-1.5">
+              <Sparkles size={14} className="text-[var(--color-brand)]" />
+              Study Guide Sheet
+            </span>
+            <span className="mt-2 opacity-75">
+              {isMobileExpanded ? <ChevronDown size={18} /> : <ChevronUp size={18} />}
+            </span>
+          </button>
+
+          {onCloseMobile && (
+            <button
+              type="button"
+              onClick={onCloseMobile}
+              className="mt-2 min-h-11 min-w-11 flex items-center justify-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              aria-label="Back to AI Chat"
+              title="Back to AI Chat"
+            >
+              <X size={18} />
+            </button>
+          )}
+        </div>
+
+        {/* Pane Tabs Header */}
+        <div
+          className={`px-4 py-2.5 flex items-center justify-between border-b transition-colors duration-300 shrink-0 ${currentStyles.header}`}
+        >
         <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/5 dark:bg-white/5">
           <button
             type="button"
@@ -454,6 +534,7 @@ export default function ReaderStudyPane({
           theme={theme}
         />
       )}
-    </div>
+      </div>
+    </>
   );
 }

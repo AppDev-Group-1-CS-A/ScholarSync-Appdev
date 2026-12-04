@@ -22,7 +22,8 @@
 
 | Issue | Feature / Deliverable | Assignee | Priority | Target Window | Status |
 |:---:|:---|:---|:---:|:---:|:---:|
-| **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | Nov 28 – Dec 02 | In Review (PR #51) |
+| **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | Nov 28 – Dec 02 | Done (PR #51) |
+| **#57** | `[MOB-01]` Full Mobile Responsive UI | Vencie Sales / Vincel Esguera | High | Dec 03 – Dec 10 | In Review |
 
 ---
 
