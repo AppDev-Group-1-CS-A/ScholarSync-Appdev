@@ -11,19 +11,19 @@
 | Milestone | Sprint Window | Status | Issues | Merged PRs | Focus Area |
 |:---|:---:|:---:|:---:|:---:|:---|
 | **[Sprint 1: Baseline Architecture & MVP](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/1)** | Oct 19 – Oct 26 | **Closed (100%)** | 8 Closed | PR #1 | Decoupled client/server, MongoDB, RAG, Vapi |
-| **[Sprint 2: Core Enhancements & Tools](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/2)** | Oct 27 – Nov 12 | **Complete (100%)** | 23 Closed | 11 PRs | Reader controls, Quizzes, Chat history, Swagger |
-| **Sprint 3: Polish & Packaging** | Nov 13 – Dec 05 | **Active (Sprint 3)** | Issue #50+ | S3 Scope | Settings Hub, Mobile APK, Desktop build, Note export, E2E QA |
+| **[Sprint 2: Core Enhancements & Tools](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/2)** | Oct 27 – Nov 12 | **Closed (100%)** | 23 Closed | 11 PRs | Reader controls, Quizzes, Chat history, Swagger |
+| **[Sprint 3: Polish & Cross-Platform Packaging](https://github.com/AppDev-Group-1-CS-A/ScholarSync-Appdev/milestone/3)** | Nov 13 – Dec 09 | **Closed (100%)** | 7 Closed | PR #51, #60 | Settings Hub (`/settings`), Theme Palettes, Full Mobile Responsive UI |
 
 ---
 
 ## 🛠️ Milestone 3: Polish & Cross-Platform Packaging (Sprint 3)
-* **Status:** In Progress • Nov 28 – Dec 15, 2026
-* **Objective:** Polish mobile responsiveness, build centralized Settings, package Android APK, and complete E2E testing.
+* **Status:** Closed • Nov 28 – Dec 09, 2026
+* **Objective:** Deliver centralized Settings Hub with theme palettes and complete full mobile responsiveness across all views.
 
 | Issue | Feature / Deliverable | Assignee | Priority | Target Window | Status |
 |:---:|:---|:---|:---:|:---:|:---:|
 | **#50** | `[FE-04]` User Preferences & App Settings Hub (`/settings`) | Aron / Jerlyn / Sales | High | Nov 28 – Dec 02 | Done (PR #51) |
-| **#57** | `[MOB-01]` Full Mobile Responsive UI | Vencie Sales / Vincel Esguera | High | Dec 03 – Dec 10 | In Review |
+| **#57** | `[MOB-01]` Full Mobile Responsive UI | Vencie Sales / Vincel Esguera | High | Dec 03 – Dec 10 | Done (PR #60) |
 
 ---
 
@@ -69,9 +69,9 @@
 ## 🛡️ PM Milestone Verification Sign-off
 
 ```text
-✓ Project Board Sync: 100% of Milestone 1 & 2 cards reside in "Done" on GitHub Projects #3.
-✓ Regression Sign-off: Appearance controls verified not to wipe active chat history.
-✓ API Verification: Swagger UI (/api-docs) executes all 10 REST endpoints with 200 OK.
-✓ Zero Inconsistencies: Verified with GitHub API; all closed issues match merged PR branches.
+✓ Project Board Sync: 100% of Milestone 1, 2 & 3 cards reside in "Done" on GitHub Projects #3.
+✓ Regression Sign-off: Appearance controls, Settings Hub, and Mobile Responsive UI verified cleanly.
+✓ API Verification: Swagger UI (/api-docs) serves 21 documented paths and /health returns 200 OK.
+✓ Zero Inconsistencies: Verified with GitHub API; 0 open issues, 0 open PRs, all 3 Milestones closed.
 ```
 
