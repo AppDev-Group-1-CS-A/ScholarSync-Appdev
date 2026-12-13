@@ -1,0 +1,38 @@
+{
+  "name": "scholarsync-desktop",
+  "version": "1.0.0",
+  "description": "ScholarSync Cross-Platform Desktop Application (Electron)",
+  "main": "main.js",
+  "author": "AppDev Group 1 (CS-A)",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win dir",
+    "build:win-portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.scholarsync.desktop",
+    "productName": "ScholarSync",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "splash.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        "dir"
+      ]
+    }
+  }
+}

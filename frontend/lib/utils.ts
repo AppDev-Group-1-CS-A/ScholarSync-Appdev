@@ -7,6 +7,23 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/**
+ * Resolves the backend base URL for browser requests so mobile/LAN/HTTPS-tunnel clients
+ * route seamlessly through the Next.js /backend proxy without needing a separate open port.
+ */
+export function getClientBackendUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+  if (typeof window !== "undefined") {
+    const host = window.location.hostname;
+    if (host && host !== "localhost" && host !== "127.0.0.1") {
+      if (!envUrl || envUrl.includes("localhost") || envUrl.includes("127.0.0.1")) {
+        return `${window.location.origin}/backend`;
+      }
+    }
+  }
+  return envUrl || "http://localhost:5000";
+}
+
 // Serialize Mongoose documents to plain JSON objects (strips ObjectId, Date, etc.)
 export const serializeData = <T>(data: T): T =>
   JSON.parse(JSON.stringify(data));

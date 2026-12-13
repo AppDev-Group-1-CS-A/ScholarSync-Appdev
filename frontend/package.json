@@ -4,11 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "dev:lan": "next dev --webpack -H 0.0.0.0",
     "build": "next build",
     "start": "next start",
+    "start:lan": "next start -H 0.0.0.0",
+    "cap:sync": "cap sync android",
     "lint": "eslint"
   },
   "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
     "@clerk/nextjs": "^7.8.0",
     "@hookform/resolvers": "^5.2.2",
     "@vapi-ai/web": "^2.5.2",

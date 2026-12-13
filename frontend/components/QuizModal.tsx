@@ -446,11 +446,10 @@ export default function QuizModal({
                 <button
                   type="button"
                   onClick={() => setStudyMode("flashcards")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
-                    studyMode === "flashcards"
-                      ? currentStyle.modeActive
-                      : currentStyle.modeInactive
-                  }`}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${studyMode === "flashcards"
+                    ? currentStyle.modeActive
+                    : currentStyle.modeInactive
+                    }`}
                 >
                   <Layers size={13} />
                   <span>Flashcards</span>
@@ -462,11 +461,10 @@ export default function QuizModal({
                 <button
                   type="button"
                   onClick={() => setStudyMode("quiz")}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
-                    studyMode === "quiz"
-                      ? currentStyle.modeActive
-                      : currentStyle.modeInactive
-                  }`}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${studyMode === "quiz"
+                    ? currentStyle.modeActive
+                    : currentStyle.modeInactive
+                    }`}
                 >
                   <Sparkles size={13} />
                   <span>Practice Quiz</span>
@@ -572,17 +570,15 @@ export default function QuizModal({
                       ? { transform: `translateX(${swipeOffset}px) rotate(${swipeOffset * 0.04}deg)` }
                       : undefined
                   }
-                  className={`group relative w-full min-h-[260px] sm:min-h-[320px] rounded-2xl sm:rounded-3xl border p-5 sm:p-8 cursor-pointer select-none touch-pan-y transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${
-                    isCardFlipped
-                      ? currentStyle.flashcardBack
-                      : currentStyle.flashcardFront
-                  } ${
-                    swipeOffset > 35 && isCardFlipped
+                  className={`group relative w-full min-h-[260px] sm:min-h-[320px] rounded-2xl sm:rounded-3xl border p-5 sm:p-8 cursor-pointer select-none touch-pan-y transition-all duration-200 hover:shadow-lg flex flex-col justify-between ${isCardFlipped
+                    ? currentStyle.flashcardBack
+                    : currentStyle.flashcardFront
+                    } ${swipeOffset > 35 && isCardFlipped
                       ? "ring-2 ring-emerald-500"
                       : swipeOffset < -35 && isCardFlipped
                         ? "ring-2 ring-rose-500"
                         : ""
-                  }`}
+                    }`}
                 >
                   {/* Card Top Pill */}
                   <div className="flex items-center justify-between pb-3 border-b border-black/5 dark:border-white/5">
@@ -805,11 +801,10 @@ export default function QuizModal({
 
                           <div className="flex items-center gap-2 shrink-0">
                             <span
-                              className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                                isCorrect
-                                  ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-                                  : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
-                              }`}
+                              className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isCorrect
+                                ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+                                : "bg-rose-500/10 text-rose-600 dark:text-rose-400"
+                                }`}
                             >
                               {isCorrect ? "Correct" : "Missed"}
                             </span>
@@ -828,13 +823,12 @@ export default function QuizModal({
                                 return (
                                   <div
                                     key={`review-opt-${optIdx}`}
-                                    className={`flex items-center gap-2 p-2 rounded-lg text-xs font-medium ${
-                                      isOptCorrect
-                                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
-                                        : isOptUser
-                                          ? "bg-rose-500/10 text-rose-700 dark:text-rose-300 line-through opacity-70"
-                                          : "opacity-60"
-                                    }`}
+                                    className={`flex items-center gap-2 p-2 rounded-lg text-xs font-medium ${isOptCorrect
+                                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
+                                      : isOptUser
+                                        ? "bg-rose-500/10 text-rose-700 dark:text-rose-300 line-through opacity-70"
+                                        : "opacity-60"
+                                      }`}
                                   >
                                     <span className="w-5 text-center font-bold">
                                       {String.fromCharCode(65 + optIdx)}.
@@ -953,11 +947,10 @@ export default function QuizModal({
                 {selectedAnswer !== null && (
                   <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
                     <div
-                      className={`flex items-center gap-2 rounded-xl p-3 text-xs sm:text-sm font-bold border ${
-                        selectedAnswer === currentQuestion.correctIndex
-                          ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
-                          : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300"
-                      }`}
+                      className={`flex items-center gap-2 rounded-xl p-3 text-xs sm:text-sm font-bold border ${selectedAnswer === currentQuestion.correctIndex
+                        ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300"
+                        : "bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-300"
+                        }`}
                     >
                       {selectedAnswer === currentQuestion.correctIndex ? (
                         <>
@@ -997,13 +990,11 @@ export default function QuizModal({
                     type="button"
                     onClick={goToNextQuizQuestion}
                     disabled={selectedAnswer === null}
-                    className={`ml-auto flex items-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-bold transition-all duration-150 ${
-                      currentStyle.actionBtn
-                    } ${
-                      selectedAnswer === null
+                    className={`ml-auto flex items-center gap-2 rounded-xl px-5 py-3 text-xs sm:text-sm font-bold transition-all duration-150 ${currentStyle.actionBtn
+                      } ${selectedAnswer === null
                         ? "opacity-40 cursor-not-allowed"
                         : "cursor-pointer active:scale-95"
-                    }`}
+                      }`}
                   >
                     <span>
                       {quizIndex === totalCards - 1 ? "See Results" : "Next Question"}

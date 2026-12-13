@@ -4,6 +4,7 @@ import { IBM_Plex_Serif, Mona_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { Toaster } from "sonner";
 import { ClerkProvider } from "@clerk/nextjs";
 
@@ -24,8 +25,20 @@ export const metadata: Metadata = {
   title: "ScholarSync",
   description:
     "Your AI Study Companion. Sync your books and class PDFs to chat, summarize, and learn more effectively.",
+  applicationName: "ScholarSync",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "ScholarSync",
+    statusBarStyle: "default",
+  },
   icons: {
-    icon: "/assets/open-book.svg",
+    icon: [
+      { url: "/assets/open-book.svg", type: "image/svg+xml" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/icon-192.png",
   },
 };
 
@@ -34,6 +47,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
+  themeColor: "#663820",
 };
 
 export default function RootLayout({
@@ -61,6 +75,7 @@ export default function RootLayout({
         className={`${ibmPlexSerif.variable} ${monaSans.variable} relative font-sans antialiased flex flex-col min-h-screen overflow-x-hidden`}
       >
         <ClerkProvider>
+          <ServiceWorkerRegister />
           <Navbar />
           <div className="flex-1">{children}</div>
           <Footer />

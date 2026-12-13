@@ -88,34 +88,34 @@ export default function ReaderAppearanceControls({
     borderClass: string;
     textClass: string;
   }[] = [
-    {
-      id: "light",
-      label: "Light",
-      description: "Default high contrast",
-      icon: Sun,
-      bgClass: "bg-white",
-      borderClass: "border-black/15",
-      textClass: "text-[#212a3b]",
-    },
-    {
-      id: "sepia",
-      label: "Sepia",
-      description: "Warm paper feel",
-      icon: BookOpen,
-      bgClass: "bg-[#fbf0d9]",
-      borderClass: "border-[#dec8a0]",
-      textClass: "text-[#433422]",
-    },
-    {
-      id: "dark",
-      label: "Dark",
-      description: "Low-light comfort",
-      icon: Moon,
-      bgClass: "bg-[#181926]",
-      borderClass: "border-[#363a4f]",
-      textClass: "text-[#cad3f5]",
-    },
-  ];
+      {
+        id: "light",
+        label: "Light",
+        description: "Default high contrast",
+        icon: Sun,
+        bgClass: "bg-white",
+        borderClass: "border-black/15",
+        textClass: "text-[#212a3b]",
+      },
+      {
+        id: "sepia",
+        label: "Sepia",
+        description: "Warm paper feel",
+        icon: BookOpen,
+        bgClass: "bg-[#fbf0d9]",
+        borderClass: "border-[#dec8a0]",
+        textClass: "text-[#433422]",
+      },
+      {
+        id: "dark",
+        label: "Dark",
+        description: "Low-light comfort",
+        icon: Moon,
+        bgClass: "bg-[#181926]",
+        borderClass: "border-[#363a4f]",
+        textClass: "text-[#cad3f5]",
+      },
+    ];
 
   return (
     <div className="relative" ref={containerRef}>
@@ -123,15 +123,14 @@ export default function ReaderAppearanceControls({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${
-          isOpen
-            ? "bg-[var(--color-brand)] text-white shadow-sm"
-            : theme === "dark"
-              ? "bg-[#24273a] text-[#cad3f5] hover:bg-[#363a4f] border border-[#363a4f]"
-              : theme === "sepia"
-                ? "bg-[#f3e4c7] text-[#433422] hover:bg-[#eed8b6] border border-[#dec8a0]"
-                : "bg-white/70 text-[#212a3b] hover:bg-white border border-black/10"
-        }`}
+        className={`min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-all ${isOpen
+          ? "bg-[var(--color-brand)] text-white shadow-sm"
+          : theme === "dark"
+            ? "bg-[#24273a] text-[#cad3f5] hover:bg-[#363a4f] border border-[#363a4f]"
+            : theme === "sepia"
+              ? "bg-[#f3e4c7] text-[#433422] hover:bg-[#eed8b6] border border-[#dec8a0]"
+              : "bg-white/70 text-[#212a3b] hover:bg-white border border-black/10"
+          }`}
         title="Reader Appearance Controls (Theme & Font Size)"
         aria-label="Reader Appearance Controls"
         aria-expanded={isOpen}
@@ -145,13 +144,12 @@ export default function ReaderAppearanceControls({
         <div
           role="dialog"
           aria-label="Reader Appearance Settings"
-          className={`fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-auto sm:mt-2 w-auto sm:w-80 rounded-2xl shadow-2xl border p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${
-            theme === "dark"
-              ? "bg-[#1e2030] border-[#363a4f] text-[#cad3f5]"
-              : theme === "sepia"
-                ? "bg-[#fbf0d9] border-[#dec8a0] text-[#433422]"
-                : "bg-white border-black/10 text-[#212a3b]"
-          }`}
+          className={`fixed inset-x-3 top-16 sm:inset-auto sm:absolute sm:right-0 sm:top-auto sm:mt-2 w-auto sm:w-80 rounded-2xl shadow-2xl border p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200 ${theme === "dark"
+            ? "bg-[#1e2030] border-[#363a4f] text-[#cad3f5]"
+            : theme === "sepia"
+              ? "bg-[#fbf0d9] border-[#dec8a0] text-[#433422]"
+              : "bg-white border-black/10 text-[#212a3b]"
+            }`}
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
@@ -193,11 +191,10 @@ export default function ReaderAppearanceControls({
                     key={opt.id}
                     type="button"
                     onClick={() => onThemeChange(opt.id)}
-                    className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-semibold transition-all relative ${opt.bgClass} ${opt.textClass} ${opt.borderClass} ${
-                      isSelected
-                        ? "ring-2 ring-[var(--color-brand)] shadow-md scale-[1.03]"
-                        : "hover:scale-[1.01] opacity-80 hover:opacity-100"
-                    }`}
+                    className={`flex flex-col items-center justify-center p-2.5 rounded-xl border text-xs font-semibold transition-all relative ${opt.bgClass} ${opt.textClass} ${opt.borderClass} ${isSelected
+                      ? "ring-2 ring-[var(--color-brand)] shadow-md scale-[1.03]"
+                      : "hover:scale-[1.01] opacity-80 hover:opacity-100"
+                      }`}
                   >
                     <Icon size={16} className="mb-1" />
                     <span>{opt.label}</span>
@@ -249,11 +246,10 @@ export default function ReaderAppearanceControls({
                       aria-label={`Set font size to ${step}px`}
                     >
                       <span
-                        className={`block h-2 rounded-full transition-all ${
-                          isActive
-                            ? "w-6 bg-[var(--color-brand)]"
-                            : "w-2 bg-black/20 dark:bg-white/20 hover:bg-black/40"
-                        }`}
+                        className={`block h-2 rounded-full transition-all ${isActive
+                          ? "w-6 bg-[var(--color-brand)]"
+                          : "w-2 bg-black/20 dark:bg-white/20 hover:bg-black/40"
+                          }`}
                       />
                     </button>
                   );

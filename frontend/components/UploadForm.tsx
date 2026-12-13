@@ -32,7 +32,7 @@ import {
   saveBookSegments,
 } from "@/lib/actions/book.actions";
 import { useRouter } from "next/navigation";
-import { parsePDFFile } from "@/lib/utils";
+import { parsePDFFile, getClientBackendUrl } from "@/lib/utils";
 import { upload } from "@vercel/blob/client";
 
 const UploadForm = () => {
@@ -88,7 +88,7 @@ const UploadForm = () => {
         return;
       }
 
-      const uploadUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000"}/api/upload`;
+      const uploadUrl = `${getClientBackendUrl()}/api/upload`;
 
       const uploadedPdfBlob = await upload(fileTitle, pdfFile, {
         access: "public",

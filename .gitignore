@@ -16,6 +16,11 @@ node_modules/
 out/
 build/
 dist/
+desktop/dist/
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/local.properties
 
 # Environment files
 .env

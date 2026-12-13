@@ -7,7 +7,7 @@ import Vapi from "@vapi-ai/web";
 import { useSession } from "@/hooks/useSession";
 
 import { ASSISTANT_ID, DEFAULT_VOICE, VOICE_SETTINGS } from "@/lib/constants";
-import { getVoice } from "@/lib/utils";
+import { getVoice, getClientBackendUrl } from "@/lib/utils";
 import { IBook, Messages } from "@/types";
 import {
   startVoiceSession,
@@ -402,8 +402,7 @@ The current bookId is: ${book._id}`;
                   },
                 },
                 server: {
-                  // Use NEXT_PUBLIC_BASE_URL if set, otherwise fallback to window.location.origin
-                  url: `${process.env.NEXT_PUBLIC_BACKEND_URL || process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:5000"}/api/vapi/search-book`,
+                  url: `${getClientBackendUrl()}/api/vapi/search-book`,
                 },
               },
             ],

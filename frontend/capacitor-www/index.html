@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ScholarSync</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(155deg, #f8f4e9 0%, #f3e4c7 100%);
+        color: #212a3b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        padding: 20px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid rgba(102, 56, 32, 0.14);
+        border-radius: 24px;
+        padding: 28px 22px;
+        max-width: 400px;
+        width: 100%;
+        box-shadow: 0 20px 50px rgba(33, 42, 59, 0.12);
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: #f3e4c7;
+        color: #663820;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+      h1 { margin: 0 0 6px; font-size: 26px; color: #212a3b; }
+      p { margin: 0 0 18px; font-size: 14px; color: #3d485e; line-height: 1.5; }
+      label {
+        display: block;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 700;
+        color: #663820;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1.5px solid #dec8a0;
+        font-size: 16px;
+        color: #212a3b;
+        background: #fbf9f4;
+        margin-bottom: 12px;
+      }
+      button {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 12px;
+        background: #663820;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.secondary {
+        margin-top: 8px;
+        background: #f3e4c7;
+        color: #433422;
+      }
+      .status {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #663820;
+        min-height: 18px;
+      }
+      .hint {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        font-size: 12px;
+        color: #6b7280;
+        text-align: left;
+        line-height: 1.5;
+      }
+      code {
+        background: #f3e4c7;
+        color: #663820;
+        padding: 2px 5px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="badge">ScholarSync Mobile</div>
+      <h1>Study Workspace</h1>
+      <p>Connect to your ScholarSync server on Wi-Fi or your HTTPS tunnel URL.</p>
+
+      <label for="serverUrl">Server Address</label>
+      <input
+        id="serverUrl"
+        type="url"
+        placeholder="http://192.168.1.10:3000"
+        autocomplete="url"
+      />
+
+      <button id="connectBtn" type="button">Launch ScholarSync</button>
+      <button id="lanPresetBtn" type="button" class="secondary">Use Default PC Wi-Fi (5.1.2.130:3000)</button>
+
+      <div id="status" class="status"></div>
+
+      <div class="hint">
+        <b>Quick Tip:</b> On your PC run <code>npm run dev:backend</code> and <code>npm run dev:lan</code>, or run <code>npm run mobile:live</code> for an HTTPS link.
+      </div>
+    </div>
+
+    <script>
+      const DEFAULT_LAN = "http://5.1.2.130:3000";
+      const STORAGE_KEY = "scholarsync_mobile_server_url";
+      const input = document.getElementById("serverUrl");
+      const statusEl = document.getElementById("status");
+      const connectBtn = document.getElementById("connectBtn");
+      const lanPresetBtn = document.getElementById("lanPresetBtn");
+
+      const saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_LAN;
+      input.value = saved;
+
+      async function tryConnect(rawUrl) {
+        const cleanUrl = (rawUrl || "").trim().replace(/\/+$/, "");
+        if (!cleanUrl.startsWith("http://") && !cleanUrl.startsWith("https://")) {
+          statusEl.textContent = "Please start the URL with http:// or https://";
+          return;
+        }
+        localStorage.setItem(STORAGE_KEY, cleanUrl);
+        statusEl.textContent = "Connecting to " + cleanUrl + "...";
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3500);
+          await fetch(cleanUrl, { mode: "no-cors", signal: controller.signal });
+          clearTimeout(timer);
+          window.location.replace(cleanUrl);
+        } catch (err) {
+          statusEl.textContent = "Could not reach server. Check Wi-Fi/server & tap Launch.";
+        }
+      }
+
+      connectBtn.addEventListener("click", () => tryConnect(input.value));
+      lanPresetBtn.addEventListener("click", () => {
+        input.value = DEFAULT_LAN;
+        tryConnect(DEFAULT_LAN);
+      });
+
+      // Auto-connect if the saved server is reachable right away
+      tryConnect(saved);
+    </script>
+  </body>
+</html>

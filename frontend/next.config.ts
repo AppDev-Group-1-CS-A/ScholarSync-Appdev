@@ -21,6 +21,18 @@ const nextConfig: NextConfig = {
   httpAgentOptions: {
     keepAlive: true,
   },
+  async rewrites() {
+    const backendBase =
+      process.env.BACKEND_URL ||
+      process.env.NEXT_PUBLIC_BACKEND_URL ||
+      "http://localhost:5000";
+    return [
+      {
+        source: "/backend/:path*",
+        destination: `${backendBase}/:path*`,
+      },
+    ];
+  },
   turbopack: {},
   webpack: (config, { dev, isServer }) => {
     if (dev) {

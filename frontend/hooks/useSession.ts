@@ -2,9 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
-
-const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:5000";
+import { getClientBackendUrl } from "@/lib/utils";
 
 export function useSession() {
   const [session, setSession] = useState<{
@@ -64,7 +62,7 @@ export function useSession() {
     setStatus("authenticated");
 
     // Sync user with backend in background
-    fetch(`${BACKEND_URL}/api/admin/sync-user`, {
+    fetch(`${getClientBackendUrl()}/api/admin/sync-user`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

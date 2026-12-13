@@ -93,10 +93,11 @@ const startServer = async () => {
       console.warn("MONGODB_URI not defined yet in backend .env");
     }
 
-    app.listen(PORT, () => {
+    app.listen(Number(PORT), "0.0.0.0", () => {
       console.log(`===========================================`);
       console.log(`🚀 ScholarSync Backend Server is Running!`);
-      console.log(`📡 URL: http://localhost:${PORT}`);
+      console.log(`📡 Local: http://localhost:${PORT}`);
+      console.log(`📱 Network: http://0.0.0.0:${PORT}`);
       console.log(`🩺 Health: http://localhost:${PORT}/health`);
       console.log(`📚 API Root: http://localhost:${PORT}/api`);
       console.log(`📑 Swagger Docs: http://localhost:${PORT}/api-docs`);
